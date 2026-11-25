@@ -21,7 +21,8 @@ CONreference is an attempt at a conference poster and timetable generator, devel
 git clone https://github.com/baltimoore/MCAST-enterprise_programming.git ./CONreference
 cd CONreference
 
-# edit the connection details... somewhere???
+# update the ConReference connection string within `Frontend/appsettings.json`
+# IT EXPECTS A POSTGRES CONNECTION
 
 dotnet restore
 dotnet ef database update

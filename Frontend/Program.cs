@@ -1,5 +1,6 @@
 using DataAccess.Context;
 using DataAccess.Repositories;
+using Frontend.Services.DocumentGeneration;
 using Frontend.Services.DocumentStorage;
 using Microsoft.EntityFrameworkCore;
 
@@ -28,6 +29,7 @@ if (storageStrat.ToLower() == "host")
 else{
     builder.Services.AddScoped<IDocumentStorage, NoSaveDocumentStorage>();
 }
+builder.Services.AddScoped<DocumentGenerationService>();
 
 builder.Services.AddRazorPages();
 

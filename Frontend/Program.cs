@@ -1,5 +1,6 @@
 using DataAccess.Context;
 using DataAccess.Repositories;
+using Frontend.Services.DocumentStorage;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +16,19 @@ builder.Services.AddDbContext<EventDbContext>(options =>
 builder.Services.AddScoped<EventRepository>();
 
 // Add services to the container.
+string storageStrat = builder.Configuration.GetRequiredSection("DocumentStorage").GetValue<string>("Strategy")
+    ?? throw new InvalidOperationException("DocumentStorage.Strategy is not provided.");
+if (storageStrat.ToLower() == "host")
+{
+    string storagePath = builder.Configuration.GetRequiredSection("DocumentStorage").GetValue<string>("Path")
+        ?? throw new InvalidOperationException("DocumentStorage.Path is not provided.");
+    builder.Services.AddScoped<IDocumentStorage>(
+        _ => new HostedDocumentStorage(storagePath));
+}
+else{
+    builder.Services.AddScoped<IDocumentStorage, NoSaveDocumentStorage>();
+}
+
 builder.Services.AddRazorPages();
 
 var app = builder.Build();

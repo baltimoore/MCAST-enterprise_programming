@@ -25,4 +25,9 @@
     <ProjectReference Include="..\DataAccess\DataAccess.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Services\DocumentGeneration\" />
+    <Folder Include="Services\DocumentStorage\" />
+  </ItemGroup>
+
 </Project>

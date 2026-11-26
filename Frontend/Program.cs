@@ -13,7 +13,7 @@ builder.Services.AddDbContext<EventDbContext>(options =>
 //builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 // add repositories / database representations
-builder.Services.AddScoped<EventRepository>();
+builder.Services.AddScoped<IEventRepository, EventRepository>();
 
 // Add services to the container.
 string storageStrat = builder.Configuration.GetRequiredSection("DocumentStorage").GetValue<string>("Strategy")

@@ -1,0 +1,32 @@
+﻿@model int
+
+@{
+    ViewData["Title"] = $"Error {Model}";
+}
+
+<div class="flex-grow-1 d-flex flex-column align-items-center justify-content-center">
+    <h1 class="h1" style="margin-bottom:-2rem">@Model</h1>
+    <img src="~/img/error.png"
+         class="img-fluid"
+         alt="Error banner image" />
+    <p class="text-muted">
+        @switch (Model)
+        {
+            case 404:
+                @:What you asked for does not exist.
+                break;
+            case 403:
+                @:You don’t have the right!
+                break;
+            case 418:
+                @:Sorry, I can't brew coffee.
+                break;
+            case 500:
+                @:Something broke on the server.
+                break;
+            default:
+                @:Damn, what an error.
+                break;
+        }
+    </p>
+</div>

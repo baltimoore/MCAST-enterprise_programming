@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Frontend</title>
+    <link rel="icon" href="~/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Frontend.styles.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container">
+                <a class="navbar-brand d-flex gap-2 align-items-center" asp-controller="Home" asp-action="Index">
+                    <img src="~/img/icon.png"
+                         height="36"
+                         alt="Logo of CONreference app" />
+                    <span>CONreference</span>
+                </a>
+
+                <div class="ms-auto">
+                    <a class="nav-link" asp-controller="Events" asp-action="Index">Events</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="container flex-grow-1 pb-3 d-flex flex-column">
+        @RenderBody()
+    </main>
+
+    <footer class="p-3 border-top text-muted text-center">
+        &copy; 2026 - Gatis Ievins
+    </footer>
+
+    <script src="~/lib/jquery/jquery.slim.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

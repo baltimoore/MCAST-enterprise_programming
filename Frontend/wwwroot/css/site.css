@@ -16,3 +16,15 @@ html {
   position: relative;
   min-height: 100%;
 }
+
+.event-banner,
+.event-banner-placeholder {
+    width: 30%;
+    aspect-ratio: 1 / 1.4;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.event-banner-placeholder {
+    background-color: #dee2e6;
+}

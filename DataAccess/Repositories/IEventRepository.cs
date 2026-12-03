@@ -9,7 +9,7 @@ namespace DataAccess.Repositories
         public IQueryable<Event> QueryEvents(); // queries ALL events
         public IQueryable<Event> QueryEvents(string searchString);
 
-        public Event GetEventById(int eventId);
+        public Event? GetEventById(int eventId);
 
         public void AddSessionToEvent(Session newSession, int eventId);
 

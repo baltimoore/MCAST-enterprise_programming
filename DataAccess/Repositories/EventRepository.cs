@@ -1,5 +1,6 @@
 ﻿using Common.Models;
 using DataAccess.Context;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositories
 {
@@ -22,6 +23,7 @@ namespace DataAccess.Repositories
         {
             return this._context.Events;
         }
+
         public IQueryable<Event> QueryEvents(string searchString)
         {
             return this.QueryEvents().Where(e =>
@@ -31,9 +33,9 @@ namespace DataAccess.Repositories
 
         public Event? GetEventById(int eventId)
         {
-            return this.QueryEvents().Where(e =>
-                e.Id == eventId
-            ).SingleOrDefault();
+            return this.QueryEvents()
+                        .Include(e => e.Sessions)
+                        .SingleOrDefault(e => e.Id == eventId);
         }
 
         public void AddSessionToEvent(Session newSession, int eventId)

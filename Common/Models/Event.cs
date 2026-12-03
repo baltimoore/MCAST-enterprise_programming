@@ -36,5 +36,7 @@ namespace Common.Models
         [StringLength(2048)]
         public string? ImagePath { get; set; }
 
+        // navigational property
+        public virtual ICollection<Session> Sessions { get; set; } = new List<Session>();
     }
 }

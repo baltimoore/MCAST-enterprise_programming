@@ -1,0 +1,87 @@
+﻿@model IEnumerable<Common.Models.Event>
+
+@{
+    ViewData["Title"] = "Events";
+}
+
+<div class="container py-4">
+    <div>
+        <h1 class="mb-1">Events</h1>
+        <p class="text-muted">Browse upcoming events.</p>
+    </div>
+
+    <form asp-controller="Events" asp-action="Index" method="get" class="d-flex gap-2">
+        <input type="search"
+                name="searchString"
+                value="@ViewData["SearchString"]"
+                class="form-control"
+                placeholder="Search events"
+                aria-label="Search events" />
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    @if (Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var eventItem in Model)
+            {
+                <div class="col">
+                    <article class="card flex-row h-100 overflow-hidden">
+                        @if (!string.IsNullOrWhiteSpace(eventItem.ImagePath))
+                        {
+                            <img src="@eventItem.ImagePath"
+                                 alt="@eventItem.Title banner"
+                                 class="event-banner" />
+                        }
+                        else
+                        {
+                            <div class="event-banner-placeholder"
+                                 role="img"
+                                 aria-label="No image available for @eventItem.Title">
+                                <span>@eventItem.Title banner</span>
+                            </div>
+                        }
+
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <h2 class="card-title h5 mb-0">@eventItem.Title</h2>
+                                <span class="badge text-bg-secondary">@eventItem.Category</span>
+                            </div>
+
+                            <p class="card-text text-muted">
+                                @eventItem.Description
+                            </p>
+
+                            <dl class="row small mb-0 mt-auto">
+                                <dt class="col-4">Date</dt>
+                                <dd class="col-8">
+                                    <time datetime="@eventItem.Date.ToString("O")">
+                                        @eventItem.Date.ToString("MMM d, yyyy · h:mm tt")
+                                    </time>
+                                </dd>
+
+                                <dt class="col-4">Venue</dt>
+                                <dd class="col-8">@eventItem.Venue</dd>
+
+                                <dt class="col-4">Organizer</dt>
+                                <dd class="col-8">@eventItem.Organizer</dd>
+
+                                <dt class="col-4">Tickets</dt>
+                                <dd class="col-8">@eventItem.TicketPrice.ToString("C")</dd>
+
+                                <dt class="col-4">Capacity</dt>
+                                <dd class="col-8">@eventItem.Capacity</dd>
+                            </dl>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-light border" role="status">
+            No events found. Try a different search.
+        </div>
+    }
+</div>

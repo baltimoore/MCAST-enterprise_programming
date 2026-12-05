@@ -27,7 +27,21 @@
         </nav>
     </header>
 
-    <main role="main" class="container flex-grow-1 pb-3 d-flex flex-column">
+    <main role="main" class="container flex-grow-1 pb-3 d-flex flex-column gap-4">
+        @if (TempData["message"] != null)
+        {
+            <div class="alert alert-primary" role="alert">
+                @TempData["message"]
+            </div>
+        }
+
+        @if (TempData["error"] != null)
+        {
+            <div class="alert alert-danger" role="alert">
+                @TempData["error"]
+            </div>
+        }
+
         @RenderBody()
     </main>
 

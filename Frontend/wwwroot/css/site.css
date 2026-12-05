@@ -18,13 +18,17 @@ html {
 }
 
 .event-banner,
-.event-banner-placeholder {
-    width: 30%;
-    aspect-ratio: 1 / 1.4;
+.event-banner-vertical,
+.event-banner-horizontal {
     object-fit: cover;
     flex-shrink: 0;
+    background-color: lightgray;
 }
-
-.event-banner-placeholder {
-    background-color: #dee2e6;
+.event-banner-vertical {
+    width: 30%;
+    aspect-ratio: 1 / 1.4;
+}
+.event-banner-horizontal {
+    display:block;
+    height:360px;
 }

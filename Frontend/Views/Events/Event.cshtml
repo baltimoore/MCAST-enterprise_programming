@@ -4,143 +4,140 @@
     ViewData["Title"] = Model.Title;
 }
 
-<main class="container my-4 my-lg-5">
-    <nav aria-label="Breadcrumb" class="mb-4">
-        <a asp-controller="Events" asp-action="Index" class="text-decoration-none">
-            All events
-        </a>
-        <span class="mx-2 text-muted" aria-hidden="true">/</span>
-        <span aria-current="page">@Model.Title</span>
-    </nav>
+<nav aria-label="Breadcrumb">
+    <a asp-controller="Events" asp-action="Index" class="text-decoration-none">
+        All events
+    </a>
+    <span class="mx-2 text-muted" aria-hidden="true">/</span>
+    <span aria-current="page">@Model.Title</span>
+</nav>
 
-    <header class="row g-4 align-items-center mb-5">
-        <div class="col-12">
-            <img src="@Model.ImagePath"
-                    alt="Image for @Model.Title"
-                    class="d-block rounded"
-                    style="height:360px;object-fit:cover;background:lightgray" />
+<header class="row g-4 align-items-center">
+    <div class="col-12">
+        <img src="@Model.ImagePath"
+                alt="Image for @Model.Title"
+                class="event-banner-horizontal rounded" />
+    </div>
+
+    <div class="col">
+        <p class="text-uppercase text-muted small fw-semibold mb-0">
+            @Model.Category
+        </p>
+        <h1 class="display-5 fw-bold mb-0">@Model.Title</h1>
+        <p class="lead text-muted mb-0">@Model.Description</p>
+    </div>
+
+    <div class="col-12 col-lg-3 col-xl-2 d-flex flex-column gap-2">
+        <button type="button"
+                class="btn btn-primary"
+                title="Editing is not available yet">
+            Edit event details
+        </button>
+
+        <button type="button"
+                class="btn btn-outline-primary"
+                title="Poster generation is not available yet">
+            Generate poster
+        </button>
+
+        <button type="button"
+                class="btn btn-outline-primary"
+                title="Itinerary generation is not available yet">
+            Generate itinerary
+        </button>
+    </div>
+</header>
+
+<section class="mb-5" aria-labelledby="event-details-heading">
+    <h2 id="event-details-heading" class="h4 border-bottom pb-3 mb-0">
+        Event details
+    </h2>
+
+    <dl class="row g-0 mb-0">
+        <dt class="col-12 col-sm-4 col-lg-3 py-3 border-bottom text-muted fw-semibold">
+            Date and time
+        </dt>
+        <dd class="col-12 col-sm-8 col-lg-9 py-3 border-bottom mb-0">
+            @Model.Date.ToString("f")
+        </dd>
+
+        <dt class="col-12 col-sm-4 col-lg-3 py-3 border-bottom text-muted fw-semibold">
+            Venue
+        </dt>
+        <dd class="col-12 col-sm-8 col-lg-9 py-3 border-bottom mb-0">
+            @Model.Venue
+        </dd>
+
+        <dt class="col-12 col-sm-4 col-lg-3 py-3 border-bottom text-muted fw-semibold">
+            Organizer
+        </dt>
+        <dd class="col-12 col-sm-8 col-lg-9 py-3 border-bottom mb-0">
+            @Model.Organizer
+        </dd>
+
+        <dt class="col-12 col-sm-4 col-lg-3 py-3 border-bottom text-muted fw-semibold">
+            Ticket price
+        </dt>
+        <dd class="col-12 col-sm-8 col-lg-9 py-3 border-bottom mb-0">
+            @Model.TicketPrice.ToString("C")
+        </dd>
+
+        <dt class="col-12 col-sm-4 col-lg-3 py-3 text-muted fw-semibold">
+            Capacity
+        </dt>
+        <dd class="col-12 col-sm-8 col-lg-9 py-3 mb-0">
+            @Model.Capacity
+        </dd>
+    </dl>
+</section>
+
+<section aria-labelledby="sessions-heading">
+    <div class="d-flex align-items-baseline justify-content-between gap-3 border-bottom pb-3 mb-0">
+        <h2 id="sessions-heading" class="h4 mb-0">Sessions</h2>
+        <span class="text-muted small">
+            @(Model.Sessions?.Count ?? 0) total
+        </span>
+    </div>
+
+    @if (Model.Sessions == null || Model.Sessions.Count == 0)
+    {
+        <p class="text-muted py-4 mb-0">
+            No sessions have been added to this event yet.
+        </p>
+    }
+    else
+    {
+        <div class="d-none d-md-flex row gx-3 py-2 border-bottom bg-body-tertiary text-muted small fw-semibold">
+            <div class="col-md-4">Session</div>
+            <div class="col-md-3">Speaker</div>
+            <div class="col-md-3">Time</div>
+            <div class="col-md-2">Room</div>
         </div>
 
-        <div class="col">
-            <p class="text-uppercase text-muted small fw-semibold mb-2">
-                @Model.Category
-            </p>
-            <h1 class="display-5 fw-bold mb-3">@Model.Title</h1>
-            <p class="lead text-muted mb-0">@Model.Description</p>
-        </div>
-
-        <div class="col-12 col-lg-3 col-xl-2 d-flex flex-column gap-2">
-            <button type="button"
-                    class="btn btn-primary"
-                    title="Editing is not available yet">
-                Edit event details
-            </button>
-
-            <button type="button"
-                    class="btn btn-outline-primary"
-                    title="Poster generation is not available yet">
-                Generate poster
-            </button>
-
-            <button type="button"
-                    class="btn btn-outline-primary"
-                    title="Itinerary generation is not available yet">
-                Generate itinerary
-            </button>
-        </div>
-    </header>
-
-    <section class="mb-5" aria-labelledby="event-details-heading">
-        <h2 id="event-details-heading" class="h4 border-bottom pb-3 mb-0">
-            Event details
-        </h2>
-
-        <dl class="row g-0 mb-0">
-            <dt class="col-12 col-sm-4 col-lg-3 py-3 border-bottom text-muted fw-semibold">
-                Date and time
-            </dt>
-            <dd class="col-12 col-sm-8 col-lg-9 py-3 border-bottom mb-0">
-                @Model.Date.ToString("f")
-            </dd>
-
-            <dt class="col-12 col-sm-4 col-lg-3 py-3 border-bottom text-muted fw-semibold">
-                Venue
-            </dt>
-            <dd class="col-12 col-sm-8 col-lg-9 py-3 border-bottom mb-0">
-                @Model.Venue
-            </dd>
-
-            <dt class="col-12 col-sm-4 col-lg-3 py-3 border-bottom text-muted fw-semibold">
-                Organizer
-            </dt>
-            <dd class="col-12 col-sm-8 col-lg-9 py-3 border-bottom mb-0">
-                @Model.Organizer
-            </dd>
-
-            <dt class="col-12 col-sm-4 col-lg-3 py-3 border-bottom text-muted fw-semibold">
-                Ticket price
-            </dt>
-            <dd class="col-12 col-sm-8 col-lg-9 py-3 border-bottom mb-0">
-                @Model.TicketPrice.ToString("C")
-            </dd>
-
-            <dt class="col-12 col-sm-4 col-lg-3 py-3 text-muted fw-semibold">
-                Capacity
-            </dt>
-            <dd class="col-12 col-sm-8 col-lg-9 py-3 mb-0">
-                @Model.Capacity
-            </dd>
-        </dl>
-    </section>
-
-    <section aria-labelledby="sessions-heading">
-        <div class="d-flex align-items-baseline justify-content-between gap-3 border-bottom pb-3 mb-0">
-            <h2 id="sessions-heading" class="h4 mb-0">Sessions</h2>
-            <span class="text-muted small">
-                @(Model.Sessions?.Count ?? 0) total
-            </span>
-        </div>
-
-        @if (Model.Sessions == null || Model.Sessions.Count == 0)
+        @foreach (var session in Model.Sessions.OrderBy(s => s.StartTime))
         {
-            <p class="text-muted py-4 mb-0">
-                No sessions have been added to this event yet.
-            </p>
+            <article class="row gx-3 gy-2 py-3 border-bottom align-items-md-center">
+                <div class="col-12 col-md-4">
+                    <h3 class="h6 mb-0">@session.Title</h3>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <span class="d-md-none small text-muted fw-semibold">Speaker: </span>
+                    @session.Speaker
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <span class="d-md-none small text-muted fw-semibold">Time: </span>
+                    @session.StartTime.ToString("t")
+                    –
+                    @session.EndTime.ToString("t")
+                </div>
+
+                <div class="col-12 col-md-2">
+                    <span class="d-md-none small text-muted fw-semibold">Room: </span>
+                    @session.Room
+                </div>
+            </article>
         }
-        else
-        {
-            <div class="d-none d-md-flex row gx-3 py-2 border-bottom bg-body-tertiary text-muted small fw-semibold">
-                <div class="col-md-4">Session</div>
-                <div class="col-md-3">Speaker</div>
-                <div class="col-md-3">Time</div>
-                <div class="col-md-2">Room</div>
-            </div>
-
-            @foreach (var session in Model.Sessions.OrderBy(s => s.StartTime))
-            {
-                <article class="row gx-3 gy-2 py-3 border-bottom align-items-md-center">
-                    <div class="col-12 col-md-4">
-                        <h3 class="h6 mb-0">@session.Title</h3>
-                    </div>
-
-                    <div class="col-12 col-md-3">
-                        <span class="d-md-none small text-muted fw-semibold">Speaker: </span>
-                        @session.Speaker
-                    </div>
-
-                    <div class="col-12 col-md-3">
-                        <span class="d-md-none small text-muted fw-semibold">Time: </span>
-                        @session.StartTime.ToString("t")
-                        –
-                        @session.EndTime.ToString("t")
-                    </div>
-
-                    <div class="col-12 col-md-2">
-                        <span class="d-md-none small text-muted fw-semibold">Room: </span>
-                        @session.Room
-                    </div>
-                </article>
-            }
-        }
-    </section>
-</main>
+    }
+</section>

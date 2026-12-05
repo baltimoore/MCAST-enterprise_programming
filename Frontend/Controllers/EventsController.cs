@@ -1,4 +1,5 @@
-﻿using DataAccess.Repositories;
+﻿using Common.Models;
+using DataAccess.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Frontend.Controllers
@@ -31,20 +32,36 @@ namespace Frontend.Controllers
             var qEvent = _eventRepository.GetEventById(eventId);
 
             if (qEvent is null)
-                qEvent = new Common.Models.Event{
-                    Title = "Community Concert",
-                    Description = "An evening of live music.",
-                    Date = new DateTime(2026, 8, 15, 19, 0, 0),
-                    Venue = "Riverside Hall",
-                    Category = "Music",
-                    Organizer = "City Arts",
-                    TicketPrice = 25.00m,
-                    Capacity = 300,
-                    ImagePath = null
-                };
-                //return NotFound();
+                return NotFound();
 
             return View(qEvent);
+        }
+
+        [HttpGet("/Events/New")]
+        public IActionResult CreateEvent()
+        {
+            return View();
+        }
+
+        [HttpPost("/Events/New")]
+        [ValidateAntiForgeryToken]
+        public IActionResult CreateEvent(Event e)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    throw new Exception();
+
+                int eventId = _eventRepository.AddEvent(e);
+                TempData["message"] = "Event created successfully";
+
+                return Redirect($"/Events/{eventId}");
+            }
+            catch (Exception)
+            {
+                TempData["error"] = "Event creation failed. Check your inputs";
+            }
+            return View(e);
         }
     }
 }

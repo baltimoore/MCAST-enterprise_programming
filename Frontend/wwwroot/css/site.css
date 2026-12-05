@@ -32,3 +32,12 @@ html {
     display:block;
     height:360px;
 }
+
+.input-validation-error {
+    border-color: var(--bs-danger);
+    box-shadow: 0 0 0 0.2rem rgba(var(--bs-danger-rgb), 0.15);
+}
+
+textarea {
+    resize: vertical;
+}

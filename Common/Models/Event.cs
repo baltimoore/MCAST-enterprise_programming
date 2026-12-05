@@ -27,10 +27,10 @@ namespace Common.Models
         [Required, StringLength(256)]
         required public string Organizer { get; set; }
 
-        [Required, Column(TypeName = "numeric(10,2)")]
+        [Required, Range(0, 100000000), Column(TypeName = "numeric(10,2)")]
         required public decimal TicketPrice { get; set; }
 
-        [Required]
+        [Required, Range(1, 1000000)]
         required public int Capacity { get; set; }
 
         [StringLength(2048)]

@@ -4,7 +4,7 @@ namespace DataAccess.Repositories
 {
     public interface IEventRepository
     {
-        public void AddEvent(Event newEvent);
+        public int AddEvent(Event newEvent);
 
         public IQueryable<Event> QueryEvents(); // queries ALL events
         public IQueryable<Event> QueryEvents(string searchString);

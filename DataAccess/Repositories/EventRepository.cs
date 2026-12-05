@@ -13,10 +13,11 @@ namespace DataAccess.Repositories
             this._context = context;
         }
 
-        public void AddEvent(Event newEvent)
+        public int AddEvent(Event newEvent)
         {
             this._context.Events.Add(newEvent);
             this._context.SaveChanges();
+            return newEvent.Id;
         }
 
         public IQueryable<Event> QueryEvents()

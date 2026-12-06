@@ -39,6 +39,27 @@ namespace DataAccess.Repositories
                         .SingleOrDefault(e => e.Id == eventId);
         }
 
+        public Event? UpdateEvent(int eventId, Event updatedEvent)
+        {
+            var existingEvent = this.GetEventById(eventId);
+
+            if (existingEvent is null)
+                return null;
+
+            existingEvent.Title = updatedEvent.Title;
+            existingEvent.Description = updatedEvent.Description;
+            existingEvent.Date = updatedEvent.Date;
+            existingEvent.Venue = updatedEvent.Venue;
+            existingEvent.Category = updatedEvent.Category;
+            existingEvent.Organizer = updatedEvent.Organizer;
+            existingEvent.TicketPrice = updatedEvent.TicketPrice;
+            existingEvent.Capacity = updatedEvent.Capacity;
+            existingEvent.ImagePath = updatedEvent.ImagePath;
+
+            _context.SaveChanges();
+            return existingEvent;
+        }
+
         public void AddSessionToEvent(Session newSession, int eventId)
         {
             try

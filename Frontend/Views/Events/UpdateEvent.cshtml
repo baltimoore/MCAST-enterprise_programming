@@ -1,0 +1,39 @@
+﻿@model Frontend.FormModels.Events.EditEventRequest
+
+@{
+    ViewData["Title"] = "Update event";
+}
+
+<nav aria-label="Breadcrumb">
+    <a asp-controller="Events" asp-action="Index" class="text-decoration-none">
+        All events
+    </a>
+    <span class="mx-2 text-muted" aria-hidden="true">/</span>
+    <span aria-current="page">Update event</span>
+</nav>
+
+<div class="d-flex justify-content-between align-items-end flex-wrap gap-4">
+    <div>
+        <h1>Update event</h1>
+        <p class="text-muted m-0">Edit the event details below.</p>
+    </div>
+</div>
+
+<form asp-controller="Events"
+      asp-action="UpdateEvent"
+      method="post"
+      class="row g-3">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger" asp-validation-summary="All"></div>
+    }
+
+    <partial name="_EventFormFields" model="Model" />
+
+    <div class="col-12 d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary">Save changes</button>
+        <a asp-controller="Events" asp-action="Index" class="btn btn-warning">
+            Cancel
+        </a>
+    </div>
+</form>

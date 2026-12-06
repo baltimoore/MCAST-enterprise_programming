@@ -28,11 +28,11 @@
     </div>
 
     <div class="col-12 col-lg-3 col-xl-2 d-flex flex-column gap-2">
-        <button type="button"
-                class="btn btn-primary"
-                title="Editing is not available yet">
+
+        <a asp-controller="Events" asp-action="UpdateEvent" asp-route-eventId="@Model.Id"
+           class="btn btn-primary">
             Edit event details
-        </button>
+        </a>
 
         <button type="button"
                 class="btn btn-outline-primary"

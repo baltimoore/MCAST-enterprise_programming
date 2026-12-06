@@ -65,6 +65,66 @@ namespace Frontend.Controllers
             return View(e);
         }
 
+        [HttpGet("/Events/{eventId:int}/Edit")]
+        public IActionResult UpdateEvent(int eventId)
+        {
+            var e = _eventRepository.GetEventById(eventId);
+
+            if (e is null)
+                return NotFound();
+
+            var eventItem = new EditEventRequest
+            {
+                Title = e.Title,
+                Description = e.Description,
+                Date = e.Date,
+                Venue = e.Venue,
+                Category = e.Category,
+                Organizer = e.Organizer,
+                TicketPrice = e.TicketPrice,
+                Capacity = e.Capacity,
+                ImagePath = e.ImagePath
+            };
+
+            return View(eventItem);
+        }
+
+
+        [HttpPost("/Events/{eventId:int}/Edit")]
+        [ValidateAntiForgeryToken]
+        public IActionResult UpdateEvent(int eventId, EditEventRequest request)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    throw new Exception();
+
+                var updatedEvent = new Event
+                {
+                    Title = request.Title,
+                    Description = request.Description,
+                    Date = request.Date,
+                    Venue = request.Venue,
+                    Category = request.Category,
+                    Organizer = request.Organizer,
+                    TicketPrice = request.TicketPrice,
+                    Capacity = request.Capacity,
+                    ImagePath = request.ImagePath
+                };
+
+                _eventRepository.UpdateEvent(eventId, updatedEvent);
+                TempData["message"] = "Event updated successfully";
+
+                return Redirect($"/Events/{eventId}");
+            }
+            catch (Exception)
+            {
+                TempData["error"] = "Event update failed. Try again.";
+            }
+
+            return View(request);
+        } 
+
         [HttpPost("/Events/{eventId:int}/Sessions")]
         [ValidateAntiForgeryToken]
         public IActionResult CreateSessionAjax(int eventId, CreateSessionRequest request)

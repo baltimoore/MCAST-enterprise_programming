@@ -1,5 +1,6 @@
 ﻿using Common.Models;
 using DataAccess.Repositories;
+using Frontend.FormModels.Events;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Frontend.Controllers
@@ -62,6 +63,54 @@ namespace Frontend.Controllers
                 TempData["error"] = "Event creation failed. Check your inputs";
             }
             return View(e);
+        }
+
+        [HttpPost("/Events/{eventId:int}/Sessions")]
+        [ValidateAntiForgeryToken]
+        public IActionResult CreateSessionAjax(int eventId, CreateSessionRequest request)
+        {
+            try
+            {
+                var e = _eventRepository.GetEventById(eventId);
+                if (e is null)
+                    return NotFound();
+
+                if (request.StartTime < e.Date)
+                    ModelState.AddModelError(
+                        nameof(request.StartTime),
+                        "Session start time cannot be before the event starts.");
+                // start-end chronology is checked already within the CreateSessionRequest
+
+                if (!ModelState.IsValid)
+                    throw new Exception();
+
+                var newSession = new Session
+                {
+                    Title = request.Title,
+                    Speaker = request.Speaker,
+                    StartTime = request.StartTime,
+                    EndTime = request.EndTime,
+                    Room = request.Room
+                };
+                // we don't set session ID here;
+                // the repository method does that for us
+                _eventRepository.AddSessionToEvent(newSession, eventId);
+
+                var eSessions = _eventRepository.QuerySessionsFromEvent(eventId);
+                return PartialView("_SessionsList", eSessions);
+            }
+            catch (Exception)
+            {
+                var errors = ModelState
+                    .Where(x => x.Value?.Errors.Count > 0)
+                    .ToDictionary(
+                        x => x.Key,
+                        x => x.Value!.Errors.Select(e =>
+                            string.IsNullOrEmpty(e.ErrorMessage)
+                                ? e.Exception?.Message
+                                : e.ErrorMessage));
+                return BadRequest(errors);
+            }
         }
     }
 }

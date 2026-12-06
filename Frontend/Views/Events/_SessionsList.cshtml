@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Common.Models.Session>
+
+@if (Model == null || !Model.Any() )
+{
+    <p class="text-muted py-4 mb-0">
+        No sessions have been added to this event yet.
+    </p>
+}
+else
+{
+    <div class="d-none d-md-flex row gx-3 py-2 border-bottom bg-body-tertiary text-muted small fw-semibold">
+        <div class="col-md-4">Session</div>
+        <div class="col-md-3">Speaker</div>
+        <div class="col-md-3">Time</div>
+        <div class="col-md-2">Room</div>
+    </div>
+
+    @foreach (var session in Model.OrderBy(s => s.StartTime))
+    {
+        <article class="row gx-3 gy-2 py-3 border-bottom align-items-md-center">
+            <div class="col-12 col-md-4">
+                <h3 class="h6 mb-0">@session.Title</h3>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <span class="d-md-none small text-muted fw-semibold">Speaker: </span>
+                @session.Speaker
+            </div>
+
+            <div class="col-12 col-md-3">
+                <span class="d-md-none small text-muted fw-semibold">Time: </span>
+                @session.StartTime.ToString("t")
+                –
+                @session.EndTime.ToString("t")
+            </div>
+
+            <div class="col-12 col-md-2">
+                <span class="d-md-none small text-muted fw-semibold">Room: </span>
+                @session.Room
+            </div>
+        </article>
+    }
+}

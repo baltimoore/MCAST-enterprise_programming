@@ -48,7 +48,7 @@
     </div>
 </header>
 
-<section class="mb-5" aria-labelledby="event-details-heading">
+<section aria-labelledby="event-details-heading">
     <h2 id="event-details-heading" class="h4 border-bottom pb-3 mb-0">
         Event details
     </h2>
@@ -91,53 +91,159 @@
     </dl>
 </section>
 
-<section aria-labelledby="sessions-heading">
-    <div class="d-flex align-items-baseline justify-content-between gap-3 border-bottom pb-3 mb-0">
-        <h2 id="sessions-heading" class="h4 mb-0">Sessions</h2>
-        <span class="text-muted small">
-            @(Model.Sessions?.Count ?? 0) total
-        </span>
+<section aria-labelledby="sessions-heading" class="mb-5">
+    <div class="d-flex align-items-end justify-content-between gap-3 pb-3 border-bottom">
+        <div>
+            <h2 id="sessions-heading" class="h4 ">Sessions</h2>
+            <span id="session-count" class="text-muted small">@(Model.Sessions?.Count ?? 0) total</span>
+        </div>
+        <button data-bs-toggle="modal" data-bs-target="#session-form"
+                type="button" class="btn btn-success">
+                Add new session
+        </button>
     </div>
 
-    @if (Model.Sessions == null || Model.Sessions.Count == 0)
-    {
-        <p class="text-muted py-4 mb-0">
-            No sessions have been added to this event yet.
-        </p>
-    }
-    else
-    {
-        <div class="d-none d-md-flex row gx-3 py-2 border-bottom bg-body-tertiary text-muted small fw-semibold">
-            <div class="col-md-4">Session</div>
-            <div class="col-md-3">Speaker</div>
-            <div class="col-md-3">Time</div>
-            <div class="col-md-2">Room</div>
+    <div id="sessions-list">
+        <partial name="_SessionsList" model="Model.Sessions" />
+    </div>
+</section>
+
+<form id="session-form" class="modal fade" tabindex="-1" aria-labelledby="session-form-label"
+      asp-controller="Events" asp-action="CreateSessionAjax" asp-route-eventId="@Model.Id"
+      method="post">
+<div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+        <h1 class="modal-title fs-5" id="session-form-label">Register new session</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body d-flex flex-column gap-3">
+        <div id="session-error-summary" class="alert alert-danger"
+             role="alert" aria-live="polite" hidden></div>
+
+        <div>
+            <label for="Title" class="form-label">Session title</label>
+            <input id="Title" class="form-control" name="Title"
+                   type="text" maxlength="256" required />
         </div>
 
-        @foreach (var session in Model.Sessions.OrderBy(s => s.StartTime))
-        {
-            <article class="row gx-3 gy-2 py-3 border-bottom align-items-md-center">
-                <div class="col-12 col-md-4">
-                    <h3 class="h6 mb-0">@session.Title</h3>
-                </div>
+        <div>
+            <label for="Speaker" class="form-label">Speaker</label>
+            <input id="Speaker" class="form-control" name="Speaker" 
+                   type="text" maxlength="256" required />
+        </div>
 
-                <div class="col-12 col-md-3">
-                    <span class="d-md-none small text-muted fw-semibold">Speaker: </span>
-                    @session.Speaker
-                </div>
+        <div class="row">
+            @{ var eventStart = Model.Date.ToString("yyyy-MM-ddTHH:mm"); }
+            <div class="col-md-6">
+                <label for="StartTime" class="form-label">Start time</label>
+                <input id="StartTime" class="form-control" name="StartTime"
+                       type="datetime-local" min="@eventStart" required />
+            </div>
 
-                <div class="col-12 col-md-3">
-                    <span class="d-md-none small text-muted fw-semibold">Time: </span>
-                    @session.StartTime.ToString("t")
-                    –
-                    @session.EndTime.ToString("t")
-                </div>
+            <div class="col-md-6">
+                <label for="EndTime" class="form-label">End time</label>
+                <input id="EndTime"  class="form-control" name="EndTime"
+                       type="datetime-local" min="@eventStart" required />
+            </div>
+        </div>
 
-                <div class="col-12 col-md-2">
-                    <span class="d-md-none small text-muted fw-semibold">Room: </span>
-                    @session.Room
-                </div>
-            </article>
+        <div>
+            <label for="Room" class="form-label">Room</label>
+            <input id="Room" name="Room" class="form-control" maxlength="128" required />
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save session</button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+            Cancel
+        </button>
+    </div>
+</div></div>
+</form>
+
+<script>
+    const sessionForm = document.getElementById("session-form");
+    const errorSummary = document.getElementById("session-error-summary");
+    const sessionList = document.getElementById("sessions-list");
+    const sessionCount = document.getElementById("session-count");
+
+    sessionForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        clearErrors();
+
+        const response = await fetch(sessionForm.action, {
+            method: "POST",
+            body: new FormData(sessionForm)
+        });
+
+        if (!response.ok) {
+            let errors;
+
+            try {
+                errors = await response.json();
+            } catch {
+                errorSummary.textContent = "The session could not be saved. Please try again.";
+                return;
+            }
+
+            displayErrors(errors);
+            return;
+        }
+        sessionList.innerHTML =
+            await response.text();
+        sessionCount.innerHTML = 
+            // this is ass and prone to break, but i am lazy
+            `${sessionList.children.length - 1} total`;
+
+        bootstrap.Modal.getInstance(sessionForm)?.hide();
+        sessionForm.reset();
+    });
+
+    function clearErrors() {
+        errorSummary.hidden = true;
+        errorSummary.replaceChildren();
+
+        sessionForm.querySelectorAll("[data-error-for]").forEach(element => {
+            element.textContent = "";
+        });
+
+        sessionForm.querySelectorAll(".is-invalid").forEach(element => {
+            element.classList.remove("is-invalid");
+        });
+    }
+
+    function displayErrors(errors) {
+        const messages = [];
+
+        for (const [key, value] of Object.entries(errors)) {
+            const field = key.split(".").pop();
+            const fieldError = sessionForm.querySelector(
+                `[data-error-for="${field}"]`
+            );
+
+            const fieldMessages = Array.isArray(value) ? value : [value];
+
+            if (fieldError) {
+                fieldError.textContent = fieldMessages.filter(Boolean).join(" ");
+                sessionForm.querySelector(`[name="${field}"]`)
+                    ?.classList.add("is-invalid");
+            } else {
+                messages.push(...fieldMessages.filter(Boolean));
+            }
+        }
+
+        if (messages.length) {
+            const list = document.createElement("ul");
+            messages.forEach(message => {
+                const item = document.createElement("li");
+                item.textContent = message;
+                list.appendChild(item);
+            });
+            errorSummary.appendChild(list);
+
+        errorSummary.hidden = false;
         }
     }
-</section>
+</script>

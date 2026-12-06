@@ -41,3 +41,5 @@ html {
 textarea {
     resize: vertical;
 }
+
+.alert>ul {margin:0}

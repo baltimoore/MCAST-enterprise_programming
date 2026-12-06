@@ -32,7 +32,15 @@ else{
 builder.Services.AddScoped<DocumentGenerationService>();
 
 // Add MVC setup for pages and views
-builder.Services.AddControllersWithViews();
+builder.Services
+    .AddControllersWithViews(options =>
+    {
+        // better formatting for error messages
+        options.ModelBindingMessageProvider.SetValueIsInvalidAccessor(
+            value => string.IsNullOrWhiteSpace(value)
+                ? "Please enter a value."
+                : $"'{value}' is not a valid value.");
+    });
 
 var app = builder.Build();
 

@@ -1,4 +1,4 @@
-﻿@model Common.Models.Event
+﻿@model Frontend.FormModels.Events.EditEventRequest
 
 @{
     ViewData["Title"] = "Create event";
@@ -20,74 +20,15 @@
 </div>
 
 <form asp-controller="Events"
-        asp-action="CreateEvent"
-        method="post"
-        class="row g-3">
+      asp-action="CreateEvent"
+      method="post"
+      class="row g-3">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger" asp-validation-summary="All"></div>
+    }
 
-    <div asp-validation-summary="ModelOnly"></div>
-
-    <div class="col-12">
-        <label asp-for="Title" class="form-label"></label>
-        <input asp-for="Title" class="form-control" />
-        <span asp-validation-for="Title" class="small text-danger"></span>
-    </div>
-
-    <div class="col-12">
-        <label asp-for="Description" class="form-label"></label>
-        <textarea asp-for="Description" class="form-control" rows="5"></textarea>
-        <span asp-validation-for="Description" class="small text-danger"></span>
-    </div>
-
-    <div class="col-12 col-md-6">
-        <label asp-for="Category" class="form-label">Event category</label>
-        <input asp-for="Category" class="form-control" />
-        <span asp-validation-for="Category" class="small text-danger"></span>
-    </div>
-
-    <div class="col-12 col-md-6">
-        <label asp-for="ImagePath" class="form-label">Image URL (optional)</label>
-        <input asp-for="ImagePath" class="form-control" />
-        <span asp-validation-for="ImagePath" class="small text-danger"></span>
-    </div>
-
-    <div class="col-12 col-md-6">
-        <label asp-for="Organizer" class="form-label"></label>
-        <input asp-for="Organizer" class="form-control" />
-        <span asp-validation-for="Organizer" class="small text-danger"></span>
-    </div>
-
-    <div class="col-12 col-md-6">
-        <label asp-for="Date" class="form-label"></label>
-        <input asp-for="Date"
-                type="datetime-local"
-                asp-format="{0:yyyy-MM-ddTHH:mm}"
-                class="form-control" />
-        <span asp-validation-for="Date" class="small text-danger"></span>
-    </div>
-
-    <div class="col-12 col-md-6">
-        <label asp-for="Venue" class="form-label">Venue of event</label>
-        <input asp-for="Venue" class="form-control" />
-        <span asp-validation-for="Venue" class="small text-danger"></span>
-    </div>
-
-    <div class="col-12 col-md-6">
-        <label asp-for="Capacity" class="form-label"></label>
-        <input asp-for="Capacity"
-               type="number"
-               min="1" step="1"
-               class="form-control" />
-        <span asp-validation-for="Capacity" class="small text-danger"></span>
-    </div>
-
-    <div class="col-12 col-md-6">
-        <label asp-for="TicketPrice" class="form-label">Ticket price</label>
-        <input asp-for="TicketPrice"
-                type="number"
-                min="0" step="0.01"
-                class="form-control" />
-        <span asp-validation-for="TicketPrice" class="small text-danger"></span>
-    </div>
+    <partial name="_EventFormFields" model="Model" />
 
     <div class="col-12 d-flex gap-2 mt-4">
         <button type="submit" class="btn btn-primary">Create event</button>

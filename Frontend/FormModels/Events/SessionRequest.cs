@@ -23,7 +23,19 @@ public class SessionRequest : IValidatableObject
 
     public IEnumerable<ValidationResult> Validate(
         ValidationContext validationContext
-    ) {
+    )
+    {
+        if (validationContext.Items.TryGetValue("EventStart", out var value)
+            && value is DateTime eventStart)
+        {
+            if (StartTime < eventStart)
+            {
+                yield return new ValidationResult(
+                    "Session start time cannot be before the event starts.",
+                    [nameof(StartTime)]);
+            }
+        }
+
         if (EndTime <= StartTime)
         {
             yield return new ValidationResult(

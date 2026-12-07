@@ -152,12 +152,6 @@ namespace Frontend.Controllers
                 if (e is null)
                     return NotFound();
 
-                if (request.StartTime < e.Date)
-                    ModelState.AddModelError(
-                        nameof(request.StartTime),
-                        "Session start time cannot be before the event starts.");
-                // start-end chronology is checked already within the CreateSessionRequest
-
                 if (!ModelState.IsValid)
                     throw new Exception();
 

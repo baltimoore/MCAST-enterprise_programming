@@ -1,0 +1,31 @@
+﻿@model Frontend.FormModels.Events.SessionRequest
+
+<div class="col-12">
+    <label asp-for="Title" class="form-label">Session title</label>
+    <input asp-for="Title" class="form-control"
+           type="text" maxlength="256" required />
+</div>
+
+<div class="col-12">
+    <label asp-for="Speaker" class="form-label">Speaker</label>
+    <input asp-for="Speaker" class="form-control"
+           type="text" maxlength="256" required />
+</div>
+
+<div class="col-12 col-sm-6">
+    <label asp-for="StartTime" class="form-label">Start time</label>
+    <input asp-for="StartTime" class="form-control"
+           type="datetime-local" min="@ViewData["EventStart"]" required />
+</div>
+
+<div class="col-12 col-sm-6">
+    <label asp-for="EndTime" class="form-label">End time</label>
+    <input asp-for="EndTime" class="form-control"
+           type="datetime-local" min="@ViewData["EventStart"]" required />
+</div>
+
+<div>
+    <label asp-for="Room" class="form-label">Room</label>
+    <input asp-for="Room" class="form-control"
+           type="text" maxlength="128" required />
+</div>

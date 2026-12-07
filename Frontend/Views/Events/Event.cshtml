@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = Model.Title;
+    ViewData["EventStart"] = Model.Date.ToString("yyyy-MM-ddTHH:mm");
 }
 
 <nav aria-label="Breadcrumb">
@@ -104,7 +105,7 @@
                     title="Itinerary generation is not available yet">
                 Generate itinerary
             </button>
-            <button data-bs-toggle="modal" data-bs-target="#session-form"
+            <button data-bs-toggle="modal" data-bs-target="#create-session-form"
                     type="button" class="btn btn-success">
                     Add new session
             </button>
@@ -116,8 +117,8 @@
     </div>
 </section>
 
-<form id="session-form" class="modal fade" tabindex="-1" aria-labelledby="session-form-label"
-      asp-controller="Events" asp-action="CreateSessionAjax" asp-route-eventId="@Model.Id"
+<form asp-controller="Events" asp-action="CreateSessionAjax" asp-route-eventId="@Model.Id"
+      id="create-session-form" class="modal fade" tabindex="-1" aria-labelledby="session-form-label"
       method="post">
 <div class="modal-dialog"><div class="modal-content">
     <div class="modal-header">
@@ -125,41 +126,12 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
     </div>
 
-    <div class="modal-body d-flex flex-column gap-3">
-        <div id="session-error-summary" class="alert alert-danger"
+    <div class="modal-body row g-3">
+        <div class="alert alert-danger error-summary"
              role="alert" aria-live="polite" hidden></div>
 
-        <div>
-            <label for="Title" class="form-label">Session title</label>
-            <input id="Title" class="form-control" name="Title"
-                   type="text" maxlength="256" required />
-        </div>
-
-        <div>
-            <label for="Speaker" class="form-label">Speaker</label>
-            <input id="Speaker" class="form-control" name="Speaker" 
-                   type="text" maxlength="256" required />
-        </div>
-
-        <div class="row">
-            @{ var eventStart = Model.Date.ToString("yyyy-MM-ddTHH:mm"); }
-            <div class="col-md-6">
-                <label for="StartTime" class="form-label">Start time</label>
-                <input id="StartTime" class="form-control" name="StartTime"
-                       type="datetime-local" min="@eventStart" required />
-            </div>
-
-            <div class="col-md-6">
-                <label for="EndTime" class="form-label">End time</label>
-                <input id="EndTime"  class="form-control" name="EndTime"
-                       type="datetime-local" min="@eventStart" required />
-            </div>
-        </div>
-
-        <div>
-            <label for="Room" class="form-label">Room</label>
-            <input id="Room" name="Room" class="form-control" maxlength="128" required />
-        </div>
+        <partial name="_SessionFormFields"
+                 model="new Frontend.FormModels.Events.SessionRequest()" />
     </div>
 
     <div class="modal-footer">
@@ -172,18 +144,20 @@
 </form>
 
 <script>
-    const sessionForm = document.getElementById("session-form");
-    const errorSummary = document.getElementById("session-error-summary");
     const sessionList = document.getElementById("sessions-list");
     const sessionCount = document.getElementById("session-count");
 
-    sessionForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        clearErrors();
+    const createSessionForm = document.getElementById("create-session-form");
+    
+    const updateSessionForm = document.getElementById("update-session-form");
 
-        const response = await fetch(sessionForm.action, {
+    createSessionForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        clearErrors(createSessionForm);
+
+        const response = await fetch(createSessionForm.action, {
             method: "POST",
-            body: new FormData(sessionForm)
+            body: new FormData(createSessionForm)
         });
 
         if (!response.ok) {
@@ -192,11 +166,13 @@
             try {
                 errors = await response.json();
             } catch {
-                errorSummary.textContent = "The session could not be saved. Please try again.";
+                displayErrors(createSessionForm, {
+                    general: "The session could not be saved. Please try again."
+                });
                 return;
             }
 
-            displayErrors(errors);
+            displayErrors(createSessionForm, errors);
             return;
         }
         sessionList.innerHTML =
@@ -205,41 +181,41 @@
             // this is ass and prone to break, but i am lazy
             `${sessionList.children.length - 1} total`;
 
-        bootstrap.Modal.getInstance(sessionForm)?.hide();
-        sessionForm.reset();
+        bootstrap.Modal.getInstance(createSessionForm)?.hide();
+        createSessionForm.reset();
     });
 
-    function clearErrors() {
-        errorSummary.hidden = true;
-        errorSummary.replaceChildren();
+    function clearErrors(form) {
+        const summary = form.querySelector(".error-summary");
+        summary.hidden = true;
+        summary.replaceChildren();
 
-        sessionForm.querySelectorAll("[data-error-for]").forEach(element => {
+        form.querySelectorAll("[data-error-for]").forEach(element => {
             element.textContent = "";
         });
 
-        sessionForm.querySelectorAll(".is-invalid").forEach(element => {
+        form.querySelectorAll(".is-invalid").forEach(element => {
             element.classList.remove("is-invalid");
         });
     }
 
-    function displayErrors(errors) {
+    function displayErrors(form, errors) {
+        const summary = form.querySelector(".error-summary");
         const messages = [];
 
         for (const [key, value] of Object.entries(errors)) {
             const field = key.split(".").pop();
-            const fieldError = sessionForm.querySelector(
-                `[data-error-for="${field}"]`
-            );
-
             const fieldMessages = Array.isArray(value) ? value : [value];
 
-            if (fieldError) {
-                fieldError.textContent = fieldMessages.filter(Boolean).join(" ");
-                sessionForm.querySelector(`[name="${field}"]`)
-                    ?.classList.add("is-invalid");
-            } else {
-                messages.push(...fieldMessages.filter(Boolean));
+            const input = Array.from(form.elements).find(
+                element => element.name?.toLowerCase() === field.toLowerCase()
+            );
+
+            if (input) {
+                input.classList.add("is-invalid");
             }
+
+            messages.push(...fieldMessages.filter(Boolean));
         }
 
         if (messages.length) {
@@ -249,9 +225,8 @@
                 item.textContent = message;
                 list.appendChild(item);
             });
-            errorSummary.appendChild(list);
-
-        errorSummary.hidden = false;
+            summary.appendChild(list);
+            summary.hidden = false;
         }
     }
 </script>

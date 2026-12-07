@@ -2,7 +2,7 @@
 
 namespace Frontend.FormModels.Events;
 
-public class EditEventRequest
+public class EventRequest
 {
     [StringLength(256)]
     public string? Title { get; set; }

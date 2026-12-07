@@ -73,7 +73,7 @@ namespace Frontend.Controllers
             if (e is null)
                 return NotFound();
 
-            var eventItem = new EditEventRequest
+            var eventItem = new EventRequest
             {
                 Title = e.Title,
                 Description = e.Description,
@@ -91,7 +91,7 @@ namespace Frontend.Controllers
 
         [HttpPut("/Events/{eventId:int}/Edit")]
         [ValidateAntiForgeryToken]
-        public IActionResult UpdateEvent(int eventId, EditEventRequest request)
+        public IActionResult UpdateEvent(int eventId, EventRequest request)
         {
             try
             {
@@ -144,7 +144,7 @@ namespace Frontend.Controllers
 
         [HttpPost("/Events/{eventId:int}/Sessions")]
         [ValidateAntiForgeryToken]
-        public IActionResult CreateSessionAjax(int eventId, CreateSessionRequest request)
+        public IActionResult CreateSessionAjax(int eventId, SessionRequest request)
         {
             try
             {

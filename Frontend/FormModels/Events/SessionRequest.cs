@@ -2,7 +2,7 @@
 
 namespace Frontend.FormModels.Events;
 
-public class CreateSessionRequest : IValidatableObject
+public class SessionRequest : IValidatableObject
 {
     [Required, StringLength(256)]
     public string Title { get; set; } = "";

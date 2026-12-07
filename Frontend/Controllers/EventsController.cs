@@ -121,7 +121,26 @@ namespace Frontend.Controllers
             }
 
             return View(request);
-        } 
+        }
+
+        [HttpDelete("/Events/{eventId:int}")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteEvent(int eventId)
+        {
+            try
+            {
+                var deletedTitle = _eventRepository.DeleteEvent(eventId)
+                    ?? throw new Exception();
+                TempData["message"] = "Event '" + deletedTitle + "' deleted successfully";
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                TempData["error"] = "Event deletion failed. Try again.";
+                return Redirect($"/Events/{eventId}");
+            }
+        }
+
 
         [HttpPost("/Events/{eventId:int}/Sessions")]
         [ValidateAntiForgeryToken]

@@ -33,18 +33,12 @@
            class="btn btn-primary">
             Edit event details
         </a>
+        <form asp-controller="Events" asp-action="DeleteEvent" asp-route-eventId="@Model.Id"
+              method="post" onsubmit="return confirm('Are you certain you wish to delete this event?');">
+            <input type="hidden" name="_method" value="DELETE" />
+            <button type="submit" class="btn btn-danger w-100">Delete event</button>
+        </form>
 
-        <button type="button"
-                class="btn btn-outline-primary"
-                title="Poster generation is not available yet">
-            Generate poster
-        </button>
-
-        <button type="button"
-                class="btn btn-outline-primary"
-                title="Itinerary generation is not available yet">
-            Generate itinerary
-        </button>
     </div>
 </header>
 
@@ -89,6 +83,12 @@
             @Model.Capacity
         </dd>
     </dl>
+
+    <button type="button"
+            class="btn btn-outline-primary"
+            title="Poster generation is not available yet">
+        Generate poster
+    </button>
 </section>
 
 <section aria-labelledby="sessions-heading" class="mb-5">
@@ -97,10 +97,18 @@
             <h2 id="sessions-heading" class="h4 ">Sessions</h2>
             <span id="session-count" class="text-muted small">@(Model.Sessions?.Count ?? 0) total</span>
         </div>
-        <button data-bs-toggle="modal" data-bs-target="#session-form"
-                type="button" class="btn btn-success">
-                Add new session
-        </button>
+
+        <div class="g-2">
+            <button type="button"
+                    class="btn btn-outline-primary"
+                    title="Itinerary generation is not available yet">
+                Generate itinerary
+            </button>
+            <button data-bs-toggle="modal" data-bs-target="#session-form"
+                    type="button" class="btn btn-success">
+                    Add new session
+            </button>
+        </div>
     </div>
 
     <div id="sessions-list">

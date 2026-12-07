@@ -70,6 +70,17 @@ namespace DataAccess.Repositories
             return existingEvent;
         }
 
+        public String? DeleteEvent(int eventId)
+        {
+            var existingEvent = this.GetEventById(eventId);
+            if (existingEvent is null)
+                return null;
+
+            this._context.Events.Remove(existingEvent);
+            this._context.SaveChanges();
+            return existingEvent.Title;
+        }
+
         public void AddSessionToEvent(Session newSession, int eventId)
         {
             try

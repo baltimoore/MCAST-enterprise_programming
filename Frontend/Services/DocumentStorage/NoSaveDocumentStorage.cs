@@ -5,11 +5,11 @@
         // returns a PDF doc
         public string ProcessPdf(byte[] documentData, string filename)
         {
-            ValidateProcessPdf(documentData, filename);
+            ValidateProcessPdf(documentData);
             return Convert.ToBase64String(documentData);
         }
 
-        public void ValidateProcessPdf(byte[] documentData, string filename)
+        public void ValidateProcessPdf(byte[] documentData)
         {
             ArgumentNullException.ThrowIfNull(documentData);
 

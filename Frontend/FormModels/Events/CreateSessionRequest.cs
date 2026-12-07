@@ -28,7 +28,7 @@ public class CreateSessionRequest : IValidatableObject
         {
             yield return new ValidationResult(
                 "End time must be after start time.",
-                new[] { nameof(EndTime) });
+                [nameof(EndTime)]);
         }
     }
 }

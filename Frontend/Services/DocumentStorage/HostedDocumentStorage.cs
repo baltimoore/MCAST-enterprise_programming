@@ -12,7 +12,7 @@
         // saves the PDF on disk, returns a URL to it
         public string ProcessPdf(byte[] documentData, string filename)
         {
-            ValidateProcessPdf(documentData, filename);
+            ValidateProcessPdf(documentData);
 
             string safeName = Path.GetFileName(filename) ?? "file"; // remove whatever extension user might have set
             string storedName = string.Concat(Guid.NewGuid().ToString(), "_", safeName, ".pdf"); // ALWAYS store as .pdf
@@ -23,7 +23,7 @@
             return filePath;
         }
 
-        public void ValidateProcessPdf(byte[] documentData, string filename)
+        public void ValidateProcessPdf(byte[] documentData)
         {
             ArgumentNullException.ThrowIfNull(documentData);
 

@@ -19,7 +19,7 @@ builder.Services.AddScoped<IEventRepository, EventRepository>();
 // Add services to the container.
 string storageStrat = builder.Configuration.GetRequiredSection("DocumentStorage").GetValue<string>("Strategy")
     ?? throw new InvalidOperationException("DocumentStorage.Strategy is not provided.");
-if (storageStrat.ToLower() == "host")
+if (storageStrat.Equals("host", StringComparison.CurrentCultureIgnoreCase))
 {
     string storagePath = builder.Configuration.GetRequiredSection("DocumentStorage").GetValue<string>("Path")
         ?? throw new InvalidOperationException("DocumentStorage.Path is not provided.");

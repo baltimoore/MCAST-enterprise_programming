@@ -101,15 +101,15 @@ namespace Frontend.Controllers
 
                 var updatedEvent = new Event
                 {
-                    Title = request.Title,
-                    Description = request.Description,
-                    Date = request.Date,
-                    Venue = request.Venue,
-                    Category = request.Category,
-                    Organizer = request.Organizer,
-                    TicketPrice = request.TicketPrice,
-                    Capacity = request.Capacity,
-                    ImagePath = request.ImagePath
+                    Title = request.Title ?? "",
+                    Description = request.Description ?? "",
+                    Date = request.Date ?? default,
+                    Venue = request.Venue ?? "",
+                    Category = request.Category ?? "",
+                    Organizer = request.Organizer ?? "",
+                    TicketPrice = request.TicketPrice ?? -1,
+                    Capacity = request.Capacity ?? -1,
+                    ImagePath = request.ImagePath ?? ""
                 };
 
                 _eventRepository.UpdateEvent(eventId, updatedEvent);

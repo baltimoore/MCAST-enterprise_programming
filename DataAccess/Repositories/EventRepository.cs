@@ -6,7 +6,7 @@ namespace DataAccess.Repositories
 {
     public class EventRepository : IEventRepository
     {
-        private EventDbContext _context;
+        private readonly EventDbContext _context;
 
         public EventRepository(EventDbContext context)
         {
@@ -28,7 +28,7 @@ namespace DataAccess.Repositories
         public IQueryable<Event> QueryEvents(string searchString)
         {
             return this.QueryEvents().Where(e =>
-                e.Title.ToLower().Contains(searchString.ToLower())
+                e.Title.Contains(searchString, StringComparison.CurrentCultureIgnoreCase)
             );
         }
 
@@ -46,14 +46,24 @@ namespace DataAccess.Repositories
             if (existingEvent is null)
                 return null;
 
-            existingEvent.Title = updatedEvent.Title;
-            existingEvent.Description = updatedEvent.Description;
-            existingEvent.Date = updatedEvent.Date;
-            existingEvent.Venue = updatedEvent.Venue;
-            existingEvent.Category = updatedEvent.Category;
-            existingEvent.Organizer = updatedEvent.Organizer;
-            existingEvent.TicketPrice = updatedEvent.TicketPrice;
-            existingEvent.Capacity = updatedEvent.Capacity;
+            if (! string.IsNullOrWhiteSpace(updatedEvent.Title))
+                existingEvent.Title = updatedEvent.Title;
+            if (! string.IsNullOrWhiteSpace(updatedEvent.Description))
+                existingEvent.Description = updatedEvent.Description;
+            // because we set it to default in Controller, if form does not have value
+            if (updatedEvent.Date != default) 
+                existingEvent.Date = updatedEvent.Date;
+            if (! string.IsNullOrWhiteSpace(updatedEvent.Venue))
+                existingEvent.Venue = updatedEvent.Venue;
+            if (! string.IsNullOrWhiteSpace(updatedEvent.Category))
+                existingEvent.Category = updatedEvent.Category;
+            if (! string.IsNullOrWhiteSpace(updatedEvent.Organizer))
+                existingEvent.Organizer = updatedEvent.Organizer;
+            if (updatedEvent.TicketPrice > 0)
+                existingEvent.TicketPrice = updatedEvent.TicketPrice;
+            if (updatedEvent.Capacity > 0)
+                existingEvent.Capacity = updatedEvent.Capacity;
+            // allow also REMOVAL of poster image
             existingEvent.ImagePath = updatedEvent.ImagePath;
 
             _context.SaveChanges();

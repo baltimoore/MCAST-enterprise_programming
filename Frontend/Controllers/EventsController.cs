@@ -89,8 +89,7 @@ namespace Frontend.Controllers
             return View(eventItem);
         }
 
-
-        [HttpPost("/Events/{eventId:int}/Edit")]
+        [HttpPut("/Events/{eventId:int}/Edit")]
         [ValidateAntiForgeryToken]
         public IActionResult UpdateEvent(int eventId, EditEventRequest request)
         {
@@ -114,7 +113,6 @@ namespace Frontend.Controllers
 
                 _eventRepository.UpdateEvent(eventId, updatedEvent);
                 TempData["message"] = "Event updated successfully";
-
                 return Redirect($"/Events/{eventId}");
             }
             catch (Exception)

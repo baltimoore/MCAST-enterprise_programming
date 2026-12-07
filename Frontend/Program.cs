@@ -56,6 +56,12 @@ app.UseStatusCodePagesWithReExecute("/Error", "?statusCode={0}");
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
+// to allow PUT and DELETE http signals
+app.UseHttpMethodOverride(new HttpMethodOverrideOptions{
+    FormFieldName = "_method"
+});
+app.UseRouting();
+
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");

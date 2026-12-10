@@ -25,5 +25,11 @@ namespace DataAccess.Repositories
         public void AddSessionToEvent(Session newSession, int eventId);
 
         public IQueryable<Session> QuerySessionsFromEvent(int eventId);
+        public Session? GetSessionById(int sessionId);
+        public Session? GetSessionFromEventById(int eventId, int sessionId);
+
+        public Session? UpdateSession(int eventId, Session updatedSession);
+
+        public String? DeleteSession(int eventId, int sessionId);
     }
 }

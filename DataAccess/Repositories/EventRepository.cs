@@ -116,5 +116,50 @@ namespace DataAccess.Repositories
                 throw new Exception("QuerySessionsFromEvent failed!");
             }
         }
+        public Session? GetSessionById(int sessionId)
+        {
+            return this._context.Sessions
+                        .SingleOrDefault(s => s.Id == sessionId);
+        }
+        public Session? GetSessionFromEventById(int eventId, int sessionId)
+        {
+            return this.QuerySessionsFromEvent(eventId)
+                        .SingleOrDefault(s => s.Id == sessionId);
+        }
+
+        public Session? UpdateSession(int eventId, Session updatedSession)
+        {
+            // double-check that the session-event pair is correctly provided
+            var existingSession = GetSessionFromEventById(eventId, updatedSession.Id);
+            if (existingSession is null)
+                return null;
+
+            if (! string.IsNullOrWhiteSpace(updatedSession.Title))
+                existingSession.Title = updatedSession.Title;
+            if (! string.IsNullOrWhiteSpace(updatedSession.Speaker))
+                existingSession.Title = updatedSession.Speaker;
+            // because we set it to default (01-01-0001 00:00:00?) in Controller
+            // if form does not have value
+            if (! (updatedSession.StartTime == default || updatedSession.StartTime == null))
+                existingSession.StartTime = updatedSession.StartTime;
+            if (! (updatedSession.EndTime   == default || updatedSession.EndTime   == null))
+                existingSession.EndTime = updatedSession.EndTime;
+            if (! string.IsNullOrWhiteSpace(updatedSession.Room))
+                existingSession.Room = updatedSession.Room;
+
+            _context.SaveChanges();
+            return existingSession;
+        }
+
+        public string? DeleteSession(int eventId, int sessionId)
+        {
+            var existingSession = GetSessionFromEventById(eventId, sessionId);
+            if (existingSession is null)
+                return null;
+
+            this._context.Sessions.Remove(existingSession);
+            this._context.SaveChanges();
+            return existingSession.Title;
+        }
     }
 }

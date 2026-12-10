@@ -143,6 +143,34 @@
 </div></div>
 </form>
 
+<form asp-controller="Events" asp-action="UpdateSessionAjax" asp-route-eventId="@Model.Id"
+      id="update-session-form" class="modal fade" tabindex="-1" aria-labelledby="update-form-label"
+      method="post">
+<div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+        <h1 class="modal-title fs-5" id="update-form-label">Edit session</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body row g-3">
+        <div class="alert alert-danger error-summary"
+             role="alert" aria-live="polite" hidden></div>
+
+        <input type="hidden" name="_method" value="PUT" />
+        <input type="hidden" name="sessionId" />
+        <partial name="_SessionFormFields"
+                 model="new Frontend.FormModels.Events.SessionRequest()" />
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save session</button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+            Discard edits
+        </button>
+    </div>
+</div></div>
+</form>
+
 <script>
     const sessionList = document.getElementById("sessions-list");
     const sessionCount = document.getElementById("session-count");
@@ -183,6 +211,33 @@
 
         bootstrap.Modal.getInstance(createSessionForm)?.hide();
         createSessionForm.reset();
+    });
+
+    updateSessionForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+    });
+
+    updateSessionForm.addEventListener("show.bs.modal", (event) => {
+        const button = event.relatedTarget;
+
+        updateSessionForm.elements.namedItem("sessionId").value =
+            button.dataset.sessionId;
+        updateSessionForm.elements.namedItem("Title").value =
+            button.dataset.title;
+        updateSessionForm.elements.namedItem("Speaker").value =
+            button.dataset.speaker;
+        updateSessionForm.elements.namedItem("StartTime").value =
+            button.dataset.startTime;
+        updateSessionForm.elements.namedItem("EndTime").value =
+            button.dataset.endTime;
+        updateSessionForm.elements.namedItem("Room").value =
+            button.dataset.room;
+    });
+
+    sessionList.querySelectorAll('.session-delete').forEach((b) => {
+        b.addEventListener("submit", async (event) => {
+            event.preventDefault();
+        });
     });
 
     function clearErrors(form) {

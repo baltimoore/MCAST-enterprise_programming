@@ -22,7 +22,7 @@ else
                 <h3 class="h6 mb-0">@session.Title</h3>
             </div>
 
-            <div class="col-12 col-md-3">
+            <div class="col-12 col-md-2">
                 <span class="d-md-none small text-muted fw-semibold">Speaker: </span>
                 @session.Speaker
             </div>
@@ -37,6 +37,31 @@ else
             <div class="col-12 col-md-2">
                 <span class="d-md-none small text-muted fw-semibold">Room: </span>
                 @session.Room
+            </div>
+
+            <div class="col-12 col-md-1 d-flex gap-2">
+                <button type="button" class="btn btn-warning"
+                        data-bs-toggle="modal" data-bs-target="#update-session-form"
+                        @* WHY CAN THIS NOT BE SET AND PASSED IN A FORM MODEL AAAA *@
+                        data-session-id="@session.Id"
+                        data-title="@session.Title"
+                        data-speaker="@session.Speaker"
+                        data-start-time="@session.StartTime.ToString("yyyy-MM-ddTHH:mm")"
+                        data-end-time="@session.EndTime.ToString("yyyy-MM-ddTHH:mm")"
+                        data-room="@session.Room"
+                >
+                    <i class="bi bi-pencil-square"></i>
+                </button>
+
+                <form asp-controller="Events" asp-action="DeleteSession" asp-route-eventId="@session.Id"
+                      class="session-delete"
+                      method="post" onsubmit="return confirm('Are you certain you wish to delete this session?');">
+                    <input type="hidden" name="_method" value="DELETE" />
+                    <button type="submit" class="btn btn-danger"
+                            data-session="@session">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </form>
             </div>
         </article>
     }

@@ -28,7 +28,7 @@ namespace DataAccess.Repositories
         public Session? GetSessionById(int sessionId);
         public Session? GetSessionFromEventById(int eventId, int sessionId);
 
-        public Session? UpdateSession(int eventId, Session updatedSession);
+        public Session? UpdateSession(int eventId, int sessionId, Session updatedSession);
 
         public String? DeleteSession(int eventId, int sessionId);
     }

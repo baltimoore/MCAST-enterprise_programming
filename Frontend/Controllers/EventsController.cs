@@ -185,6 +185,46 @@ namespace Frontend.Controllers
             }
         }
 
+        [HttpPut("/Events/{eventId:int}/Sessions")]
+        [ValidateAntiForgeryToken]
+        public IActionResult UpdateSessionAjax(int eventId, int sessionId, SessionRequest request)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    throw new Exception();
+
+                var updatedSession = new Session
+                {
+                    Title = request.Title,
+                    Speaker = request.Speaker,
+                    StartTime = request.StartTime,
+                    EndTime = request.EndTime,
+                    Room = request.Room,
+                    EventId = eventId
+                };
+
+                // we don't set session ID here;
+                // the repository method does that for us
+                _eventRepository.UpdateSession(eventId, sessionId, updatedSession);
+
+                // refresh session list
+                return UpdateSessionsListAjax(eventId);
+            }
+            catch
+            {
+                var errors = ModelState
+                    .Where(x => x.Value?.Errors.Count > 0)
+                    .ToDictionary(
+                        x => x.Key,
+                        x => x.Value!.Errors.Select(e =>
+                            string.IsNullOrEmpty(e.ErrorMessage)
+                                ? e.Exception?.Message
+                                : e.ErrorMessage));
+                return BadRequest(errors);
+            }
+        }
+
         [HttpDelete("/Events/{eventId:int}/Sessions")]
         [ValidateAntiForgeryToken]
         public IActionResult DeleteSessionAjax(int eventId, int sessionId)

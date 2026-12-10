@@ -127,17 +127,17 @@ namespace DataAccess.Repositories
                         .SingleOrDefault(s => s.Id == sessionId);
         }
 
-        public Session? UpdateSession(int eventId, Session updatedSession)
+        public Session? UpdateSession(int eventId, int sessionId, Session updatedSession)
         {
             // double-check that the session-event pair is correctly provided
-            var existingSession = GetSessionFromEventById(eventId, updatedSession.Id);
+            var existingSession = GetSessionFromEventById(eventId, sessionId);
             if (existingSession is null)
                 return null;
 
             if (! string.IsNullOrWhiteSpace(updatedSession.Title))
                 existingSession.Title = updatedSession.Title;
             if (! string.IsNullOrWhiteSpace(updatedSession.Speaker))
-                existingSession.Title = updatedSession.Speaker;
+                existingSession.Speaker = updatedSession.Speaker;
             // because we set it to default (01-01-0001 00:00:00?) in Controller
             // if form does not have value
             if (! (updatedSession.StartTime == default || updatedSession.StartTime == null))

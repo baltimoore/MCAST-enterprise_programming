@@ -211,6 +211,36 @@
 
     updateSessionForm.addEventListener("submit", async (event) => {
         event.preventDefault();
+        clearErrors(updateSessionForm);
+
+        const response = await fetch(updateSessionForm.action, {
+            method: "PUT",
+            body: new FormData(updateSessionForm)
+        });
+
+        if (!response.ok) {
+            let errors;
+
+            try {
+                errors = await response.json();
+            } catch {
+                displayErrors(updateSessionForm, {
+                    general: "The session could not be updated. Please try again."
+                });
+                return;
+            }
+
+            displayErrors(updateSessionForm, errors);
+            return;
+        }
+        sessionList.innerHTML =
+            await response.text();
+        sessionCount.innerHTML =
+            // this is ass and prone to break, but i am lazy
+            `${sessionList.children.length - 1} total`;
+
+        bootstrap.Modal.getInstance(updateSessionForm)?.hide();
+        updateSessionForm.reset();
     });
 
     updateSessionForm.addEventListener("show.bs.modal", (event) => {

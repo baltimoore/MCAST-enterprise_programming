@@ -203,11 +203,7 @@
             displayErrors(createSessionForm, errors);
             return;
         }
-        sessionList.innerHTML =
-            await response.text();
-        sessionCount.innerHTML = 
-            // this is ass and prone to break, but i am lazy
-            `${sessionList.children.length - 1} total`;
+        refreshSessionList(response);
 
         bootstrap.Modal.getInstance(createSessionForm)?.hide();
         createSessionForm.reset();
@@ -237,6 +233,19 @@
     sessionList.querySelectorAll('.session-delete').forEach((b) => {
         b.addEventListener("submit", async (event) => {
             event.preventDefault();
+
+            const response = await fetch(b.action, {
+                method: "DELETE",
+                body: new FormData(b)
+            });
+
+            if (response.ok) {
+                refreshSessionList(response);
+                alert('Session successfully deleted!');
+            }
+            else {
+                alert('Session deletion failed! please try again.')
+            }
         });
     });
 
@@ -283,5 +292,13 @@
             summary.appendChild(list);
             summary.hidden = false;
         }
+    }
+
+    async function refreshSessionList(response) {
+        sessionList.innerHTML =
+            await response.text();
+        sessionCount.innerHTML =
+            // this is ass and prone to break, but i am lazy
+            `${sessionList.children.length - 1} total`;
     }
 </script>

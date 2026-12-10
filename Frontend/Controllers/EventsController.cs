@@ -142,6 +142,7 @@ namespace Frontend.Controllers
         }
 
 
+
         [HttpPost("/Events/{eventId:int}/Sessions")]
         [ValidateAntiForgeryToken]
         public IActionResult CreateSessionAjax(int eventId, SessionRequest request)
@@ -167,8 +168,8 @@ namespace Frontend.Controllers
                 // the repository method does that for us
                 _eventRepository.AddSessionToEvent(newSession, eventId);
 
-                var eSessions = _eventRepository.QuerySessionsFromEvent(eventId);
-                return PartialView("_SessionsList", eSessions);
+                // we need to return the list of sessions in the event
+                return UpdateSessionsListAjax(eventId);
             }
             catch (Exception)
             {
@@ -183,5 +184,32 @@ namespace Frontend.Controllers
                 return BadRequest(errors);
             }
         }
+
+        [HttpDelete("/Events/{eventId:int}/Sessions")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteSessionAjax(int eventId, int sessionId)
+        {
+            try
+            {
+                var deletedSession = _eventRepository.DeleteSession(eventId, sessionId)
+                    ?? throw new Exception();
+                TempData["message"] = "Session '" + deletedSession + "' deleted successfully";
+
+                // we need to return the list of sessions in the event
+                return UpdateSessionsListAjax(eventId);
+            }
+            catch
+            {
+                TempData["error"] = "Event deletion failed. Try again.";
+                return BadRequest();
+            }
+        }
+
+        private IActionResult UpdateSessionsListAjax(int eventId)
+        {
+            var eSessions = _eventRepository.QuerySessionsFromEvent(eventId);
+            return PartialView("_SessionsList", eSessions);
+        }
+
     }
 }

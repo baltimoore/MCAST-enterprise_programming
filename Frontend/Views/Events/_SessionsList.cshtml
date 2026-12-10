@@ -53,10 +53,11 @@ else
                     <i class="bi bi-pencil-square"></i>
                 </button>
 
-                <form asp-controller="Events" asp-action="DeleteSession" asp-route-eventId="@session.Id"
+                <form asp-controller="Events" asp-action="DeleteSessionAjax" asp-route-eventId="@session.EventId"
                       class="session-delete"
                       method="post" onsubmit="return confirm('Are you certain you wish to delete this session?');">
                     <input type="hidden" name="_method" value="DELETE" />
+                    <input type="hidden" name="sessionId" value="@session.Id">
                     <button type="submit" class="btn btn-danger"
                             data-session="@session">
                         <i class="bi bi-trash"></i>

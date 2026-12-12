@@ -153,7 +153,9 @@ namespace Frontend.Controllers
                 if (e is null)
                     return NotFound();
 
-                if (!ModelState.IsValid)
+                if (!ModelState.IsValid
+                    // because i can't set a model-level check for this
+                    || e.Date > request.StartTime)
                     throw new Exception();
 
                 var newSession = new Session
@@ -191,7 +193,13 @@ namespace Frontend.Controllers
         {
             try
             {
-                if (!ModelState.IsValid)
+                var e = _eventRepository.GetEventById(eventId);
+                if (e is null)
+                    throw new Exception();
+
+                if (!ModelState.IsValid
+                    // because i can't set a model-level check for this
+                    || e.Date > request.StartTime)
                     throw new Exception();
 
                 var updatedSession = new Session

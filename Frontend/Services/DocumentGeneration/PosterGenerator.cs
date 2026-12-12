@@ -16,7 +16,7 @@ namespace Frontend.Services.DocumentGeneration
         {
             // check if layout is set OR is an actual poster layout
             // if not, we set default
-            if (layoutStrategy == null || PosterLayouts.Contains(layoutStrategy.GetType()))
+            if (layoutStrategy == null || !PosterLayouts.Contains(layoutStrategy.GetType()))
                 layoutStrategy = new ConferenceLayoutStrategy();
 
             return layoutStrategy.GeneratePoster(eventItem);

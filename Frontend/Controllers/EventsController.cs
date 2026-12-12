@@ -2,7 +2,6 @@
 using DataAccess.Repositories;
 using Frontend.FormModels.Events;
 using Frontend.Services.DocumentGeneration;
-using Frontend.Services.DocumentStorage;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Frontend.Controllers
@@ -271,17 +270,26 @@ namespace Frontend.Controllers
 
         [HttpPost("/Events/{eventId:int}/Generate")]
         [ValidateAntiForgeryToken]
-        public string GenerateEventDocument(
+        public IActionResult GenerateEventDocument(
             [FromServices] DocumentGenerationService dgs,
             int eventId, string documentType, string? layout)
         {
             var qEvent = _eventRepository.GetEventById(eventId);
             if (qEvent is null)
-                return "NotFound()";
-
+                return NotFound();
             
-            var doc = dgs.GenerateDocument(qEvent, documentType, layout);
-            return dgs.SaveDocument(doc, string.Concat(qEvent.Title, "_", layout));
+            byte[] doc = dgs.GenerateDocument(qEvent, documentType, layout);
+            string result = dgs.SaveDocument(doc, string.Concat(qEvent.Title, "_", layout));
+
+            // check what we need to return
+            if (Path.IsPathRooted(result))
+            {
+                return PhysicalFile(result, "application/pdf");
+            }
+            else
+            {
+                return File(doc, "application/pdf");
+            }
         }
 
 

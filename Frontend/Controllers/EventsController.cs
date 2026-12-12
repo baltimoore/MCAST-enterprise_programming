@@ -151,11 +151,16 @@ namespace Frontend.Controllers
             {
                 var e = _eventRepository.GetEventById(eventId);
                 if (e is null)
-                    return NotFound();
+                    ModelState.AddModelError(
+                        nameof(request.Title),
+                        "Parent event does not exist");
 
-                if (!ModelState.IsValid
-                    // because i can't set a model-level check for this
-                    || e.Date > request.StartTime)
+                if (e.Date > request.StartTime)
+                    ModelState.AddModelError(
+                        nameof(request.StartTime),
+                        "The session cannot start before the event.");
+
+                if (!ModelState.IsValid)
                     throw new Exception();
 
                 var newSession = new Session
@@ -195,11 +200,16 @@ namespace Frontend.Controllers
             {
                 var e = _eventRepository.GetEventById(eventId);
                 if (e is null)
-                    throw new Exception();
+                    ModelState.AddModelError(
+                        nameof(request.Title),
+                        "Parent event does not exist");
 
-                if (!ModelState.IsValid
-                    // because i can't set a model-level check for this
-                    || e.Date > request.StartTime)
+                if (e.Date > request.StartTime)
+                    ModelState.AddModelError(
+                        nameof(request.StartTime),
+                        "The session cannot start before the event.");
+
+                if (!ModelState.IsValid)
                     throw new Exception();
 
                 var updatedSession = new Session

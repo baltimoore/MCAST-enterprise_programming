@@ -35,11 +35,20 @@ builder.Services.AddScoped<DocumentGenerationService>();
 builder.Services
     .AddControllersWithViews(options =>
     {
+        var messages = options.ModelBindingMessageProvider;
+
         // better formatting for error messages
-        options.ModelBindingMessageProvider.SetValueIsInvalidAccessor(
-            value => string.IsNullOrWhiteSpace(value)
-                ? "Please enter a value."
-                : $"'{value}' is not a valid value.");
+        messages.SetAttemptedValueIsInvalidAccessor(
+            (value, fieldName) => $"'{value}' is not a valid value for {fieldName}.");
+
+        messages.SetUnknownValueIsInvalidAccessor(
+            fieldName => $"The value for {fieldName} is invalid.");
+
+        messages.SetNonPropertyAttemptedValueIsInvalidAccessor(
+            value => $"'{value}' is not a valid value.");
+
+        messages.SetValueMustNotBeNullAccessor(
+            fieldName => $"{fieldName} cannot be left empty.");
     });
 
 var app = builder.Build();

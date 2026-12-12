@@ -25,31 +25,49 @@ namespace Frontend.Services.DocumentGeneration.PosterLayouts
                     // as such, everyone gets the same color
                     page.PageColor("#AAEEEE");
 
-                    page.Content().Column(column => {
-                        column.Item().PaddingTop(42).AlignCenter().Text(_event.Title)
-                            .FontSize(34)
+                    page.Header().AlignRight().Element(c => {
+                        c
+                            .Background("#133b3b")
+                            .CornerRadius(20)
+                            .PaddingHorizontal(10).PaddingVertical(4)
+                            .Text(_event.Category)
+                            .FontSize(9)
                             .Bold()
-                            .FontColor("#183B4E")
-                            .AlignCenter();
+                            .FontColor("#ffffff");
+                    });
 
-                        column.Item().PaddingTop(18).AlignCenter().Text(_event.Date.ToString("dddd, MMMM d, yyyy"))
-                            .FontSize(13)
-                            .FontColor("#52646D");
+                    page.Content().Column(column => {
+                        column.Item().PaddingVertical(36).AlignCenter()
+                            .Text(_event.Title)
+                                .FontSize(48)
+                                .Bold()
+                                .FontColor("#183B4E")
+                                .AlignCenter();
 
-                        column.Item().PaddingTop(6).AlignCenter().Text(_event.Venue)
-                            .FontSize(13)
-                            .FontColor("#52646D");
+                        column.Item().PaddingVertical(18).AlignCenter()
+                            .Text(_event.Description)
+                                .FontSize(14)
+                                .FontColor("#52646D");
+
+                        column.Item().AlignCenter()
+                            .Text(_event.Date.ToString("dddd, MMMM d, yyyy"))
+                                .FontSize(24)
+                                .FontColor("#183B4E");
+
+                        column.Item().PaddingTop(6).AlignCenter()
+                            .Text(_event.Venue)
+                                .FontSize(24)
+                                .FontColor("#183B4E");
 
                         // empty spacer to keep ticket price near bottom
-                        column.Item().Height(380);
+                        column.Item().Height(250);
 
                         column.Item()
                             .AlignCenter()
                             .Background("#F2F5F6")
                             .PaddingVertical(18)
                             .PaddingHorizontal(28)
-                            .Column(price =>
-                            {
+                            .Column(price => {
                                 price.Item().AlignCenter().Text("TICKET PRICE")
                                     .FontSize(9)
                                     .Bold()
@@ -60,8 +78,14 @@ namespace Frontend.Services.DocumentGeneration.PosterLayouts
                                     .FontSize(25)
                                     .Bold()
                                     .FontColor("#183B4E");
-                            });
                         });
+                    });
+
+                    page.Footer().AlignCenter().Element(c => {
+                        c
+                            .Text(_event.Organizer)
+                            .FontSize(9);
+                    });
 
                 }))
                 .GeneratePdf();

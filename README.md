@@ -10,8 +10,8 @@ CONreference is an attempt at a conference poster and timetable generator, devel
 ## Features
 
 - [x] CRUD conferences and their timetables
-- [ ] Generate PDFs of events in 3 styles: Professional, Minimal, and Conference
-- [ ] Generate PDFs of event programmes/timetables in a single layout
+- [x] Generate PDFs of events in 3 styles: Professional, Minimal, and Conference
+- [x] Generate PDFs of event programmes/timetables in a single layout
 - [ ] Allow users to download generated PDFs directly, or access later through a direct link
 - [x] Change generated document storage though project configuration
 - [x] Everything is implemented using abstraction, expandable classes and interfaces

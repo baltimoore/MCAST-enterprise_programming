@@ -19,6 +19,7 @@ namespace Frontend.Services.DocumentGeneration.PosterLayouts
                     page.DefaultTextStyle(style => style
                         .FontFamily("DejaVu Serif")
                         .FontColor("#000000")
+                        .FontSize(14)
                     );
 
                     // background should prob be image; we only have URL path
@@ -26,23 +27,42 @@ namespace Frontend.Services.DocumentGeneration.PosterLayouts
                     // as such, everyone gets the same color
                     page.PageColor("#FFFFFF");
 
+                    page.Header().AlignRight().Element(c => {
+                        c
+                            .Background("#000000")
+                            .CornerRadius(20)
+                            .PaddingHorizontal(10).PaddingVertical(4)
+                            .Text(_event.Category)
+                            .FontSize(9)
+                            .Bold()
+                            .FontColor("#ffffff");
+                    });
+
                     page.Content().Column(column => {
-                        column.Item().PaddingTop(42).AlignLeft()
+                        column.Item().PaddingBottom(30)
                             .Text(_event.Title)
                                 .FontSize(34)
                                 .Bold();
 
-                        column.Item().PaddingTop(20).AlignLeft()
-                            .Text(_event.Date.ToString("dd-MM-yyyy HH:mm"))
-                                .FontSize(14);
+                        column.Item().PaddingVertical(6).AlignLeft()
+                            .Text(string.Concat(
+                                _event.Venue, ", ",
+                                _event.Date.ToString("dd-MM-yyyy HH:mm")
+                            ));
 
-                        column.Item().PaddingTop(6).AlignLeft()
-                            .Text(_event.Venue)
-                                .FontSize(14);
-
-                        column.Item().PaddingTop(20).AlignLeft()
+                        column.Item().AlignLeft()
                             .Text(string.Concat("Ticket price: ", _event.TicketPrice.ToString("C")))
                                 .FontSize(14);
+
+                        column.Item().PaddingVertical(30).AlignLeft()
+                            .Text(_event.Description);
+
+                    });
+
+                    page.Footer().AlignCenter().Element(c => {
+                        c
+                            .Text(_event.Organizer)
+                            .FontSize(9);
                     });
 
                 }))

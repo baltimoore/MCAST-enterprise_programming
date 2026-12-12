@@ -23,11 +23,19 @@ namespace Frontend.Services.DocumentGeneration.PosterLayouts
 
                     page.PageColor("#FFFFFF");
 
-                    page.Header().Row(row => {
-                        row.AutoItem().AlignCenter()
+                    page.Header().Column(col => {
+                        col.Item().AlignCenter()
                             .Text(eventItem.Title)
                                 .FontSize(34)
                                 .Bold();
+
+                        col.Item().AlignCenter().PaddingTop(6)
+                            .Text(eventItem.Venue)
+                                .FontSize(16);
+
+                        col.Item().AlignCenter().PaddingTop(6)
+                            .Text(eventItem.Date.ToString("dd-MM-yyyy HH:mm"))
+                                .FontSize(10);
                     });
 
                     page.Content().Element(container => {
@@ -45,12 +53,12 @@ namespace Frontend.Services.DocumentGeneration.PosterLayouts
                 .OrderBy(group => group.Key);
 
             container.Column(c => {
-                c.Spacing(16);
+                c.Spacing(10);
 
                 foreach (var group in sessionsByDate)
                 {
-                    c.Item()
-                        .Text(group.Key.ToString("dddd, dd. MMMM yyyy"))
+                    c.Item().PaddingTop(20)
+                        .Text(group.Key.ToString("dddd, dd MMMM yyyy"))
                         .FontSize(18)
                         .Bold();
 
@@ -78,8 +86,8 @@ namespace Frontend.Services.DocumentGeneration.PosterLayouts
                 // its header and footer are repeated on every page
                 table.Header(header =>
                 {
-                    header.Cell().Element(HeaderCellStyle).Text("Start time");
-                    header.Cell().Element(HeaderCellStyle).Text("End time");
+                    header.Cell().Element(HeaderCellStyle).Text("Start");
+                    header.Cell().Element(HeaderCellStyle).Text("End");
                     header.Cell().Element(HeaderCellStyle).Text("Session");
                     header.Cell().Element(HeaderCellStyle).Text("Location");
                 });
@@ -92,7 +100,8 @@ namespace Frontend.Services.DocumentGeneration.PosterLayouts
                         .Text(s.EndTime.ToString("HH:mm"));
                     table.Cell().Element(CellStyle).Column(c => {
                         c.Item()
-                            .Text(s.Title);
+                            .Text(string.Concat('"', s.Title, '"'))
+                                .Bold();
                         c.Item()
                             .Text(s.Speaker)
                                 .Italic();
@@ -105,13 +114,15 @@ namespace Frontend.Services.DocumentGeneration.PosterLayouts
             // use a method to reuse a style across cells;
             // it returns the container, so the chain continues
             static IContainer HeaderCellStyle(IContainer container) => container
-                .DefaultTextStyle(x => x.Bold())
+                .DefaultTextStyle(x =>
+                    x.Bold().FontSize(12))
                 .BorderBottom(1)
                 .PaddingVertical(5);
 
             static IContainer CellStyle(IContainer container) => container
+                .DefaultTextStyle(x => x.FontSize(10))
                 .BorderBottom(1)
-                .BorderColor("#fafafa")
+                .BorderColor("#eaeaea")
                 .PaddingVertical(5);
         }
     }

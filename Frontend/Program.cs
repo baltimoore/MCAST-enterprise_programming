@@ -29,6 +29,7 @@ if (storageStrat.Equals("host", StringComparison.CurrentCultureIgnoreCase))
 else{
     builder.Services.AddScoped<IDocumentStorage, NoSaveDocumentStorage>();
 }
+builder.Services.AddSingleton<EventDocumentFactory>();
 builder.Services.AddScoped<DocumentGenerationService>();
 
 // Add MVC setup for pages and views

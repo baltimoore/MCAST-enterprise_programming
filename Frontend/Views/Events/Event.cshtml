@@ -85,11 +85,15 @@
         </dd>
     </dl>
 
-    <button type="button"
-            class="btn btn-outline-primary"
-            title="Poster generation is not available yet">
-        Generate poster
-    </button>
+    <form asp-controller="Events" asp-action="GenerateEventDocument" asp-route-eventId="@Model.Id"
+          method="post"
+    >
+        <input type="hidden" name="documentType" value="poster" />
+        <button type="submit"
+                class="btn btn-outline-primary">
+            Generate poster
+        </button>
+    </form>
 </section>
 
 <section aria-labelledby="sessions-heading" class="mb-5">
@@ -100,11 +104,14 @@
         </div>
 
         <div class="g-2">
-            <button type="button"
-                    class="btn btn-outline-primary"
-                    title="Itinerary generation is not available yet">
-                Generate itinerary
-            </button>
+            <form asp-controller="Events" asp-action="GenerateEventDocument" asp-route-eventId="@Model.Id"
+                  method="post">
+                <input type="hidden" name="documentType" value="programme" />
+                <button type="submit"
+                        class="btn btn-outline-primary">
+                    Generate itinerary
+                </button>
+            </form>
             <button data-bs-toggle="modal" data-bs-target="#create-session-form"
                     type="button" class="btn btn-success">
                     Add new session

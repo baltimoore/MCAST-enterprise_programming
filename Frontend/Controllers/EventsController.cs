@@ -1,6 +1,8 @@
 ﻿using Common.Models;
 using DataAccess.Repositories;
 using Frontend.FormModels.Events;
+using Frontend.Services.DocumentGeneration;
+using Frontend.Services.DocumentStorage;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Frontend.Controllers
@@ -26,6 +28,8 @@ namespace Frontend.Controllers
 
             return View(events.ToList());
         }
+
+
 
         [HttpGet("/Events/{eventId:int}")]
         public IActionResult Event(int eventId)
@@ -262,6 +266,25 @@ namespace Frontend.Controllers
                 return BadRequest();
             }
         }
+
+
+
+        [HttpPost("/Events/{eventId:int}/Generate")]
+        [ValidateAntiForgeryToken]
+        public string GenerateEventDocument(
+            [FromServices] DocumentGenerationService dgs,
+            int eventId, string documentType, string? layout)
+        {
+            var qEvent = _eventRepository.GetEventById(eventId);
+            if (qEvent is null)
+                return "NotFound()";
+
+            
+            var doc = dgs.GenerateDocument(qEvent, documentType, layout);
+            return dgs.SaveDocument(doc, string.Concat(qEvent.Title, "_", layout));
+        }
+
+
 
         private IActionResult UpdateSessionsListAjax(int eventId)
         {

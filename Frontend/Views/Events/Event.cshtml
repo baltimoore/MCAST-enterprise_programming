@@ -86,13 +86,35 @@
     </dl>
 
     <form asp-controller="Events" asp-action="GenerateEventDocument" asp-route-eventId="@Model.Id"
-          method="post"
+          method="post" id="generate-poster-form"
     >
         <input type="hidden" name="documentType" value="poster" />
-        <button type="submit"
-                class="btn btn-outline-primary">
-            Generate poster
-        </button>
+        <input type="hidden" name="layout" value="" />
+
+        <div class="dropdown">
+            <button type="button" class="btn btn-outline-primary dropdown-toggle"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                Generate poster
+            </button>
+
+            <ul class="dropdown-menu">
+                <li>
+                    <button class="dropdown-item" type="button" data-document-layout="conference">
+                        Conference
+                    </button>
+                </li>
+                <li>
+                    <button class="dropdown-item" type="button" data-document-layout="minimal">
+                        Minimal
+                    </button>
+                </li>
+                <li>
+                    <button class="dropdown-item" type="button" data-document-layout="professional">
+                        Professional
+                    </button>
+                </li>
+            </ul>
+        </div>
     </form>
 </section>
 
@@ -179,6 +201,7 @@
 </form>
 
 <script>
+    const posterForm = document.getElementById("generate-poster-form");
     const sessionList = document.getElementById("sessions-list");
     const sessionCount = document.getElementById("session-count");
 
@@ -338,4 +361,12 @@
             // this is ass and prone to break, but i am lazy
             `${sessionList.children.length - 1} total`;
     }
+
+    posterForm.querySelectorAll("[data-document-layout]").forEach(button => {
+        button.addEventListener("click", () => {
+            posterForm.elements.namedItem("layout").value =
+                button.dataset.documentLayout;
+            posterForm.requestSubmit();
+        });
+    });
 </script>

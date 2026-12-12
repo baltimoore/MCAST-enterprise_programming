@@ -1,4 +1,5 @@
 ﻿using Common.Models;
+using Frontend.Services.DocumentGeneration.PosterLayouts;
 using Frontend.Services.DocumentStorage;
 
 namespace Frontend.Services.DocumentGeneration
@@ -6,10 +7,14 @@ namespace Frontend.Services.DocumentGeneration
     public class DocumentGenerationService
     {
         private readonly IDocumentStorage _documentStorage;
+        private readonly EventDocumentFactory _documentFactory;
 
-        public DocumentGenerationService(IDocumentStorage documentStorage)
-        {
-            this._documentStorage = documentStorage;
+        public DocumentGenerationService(
+            IDocumentStorage documentStorage,
+            EventDocumentFactory documentFactory
+        ) {
+            _documentStorage = documentStorage;
+            _documentFactory = documentFactory;
         }
 
         public string SaveDocument(byte[] pdfBytes, string fileName)
@@ -22,8 +27,20 @@ namespace Frontend.Services.DocumentGeneration
             string documentType,
             string? layout = null)
         {
-            // do in Task 4
-            throw new NotImplementedException();
+            var generator = _documentFactory.CreateGenerator(documentType);
+
+            // pick the layout
+            IPosterLayoutStrategy? strat = (layout?.ToLowerInvariant()) switch
+            {
+                "conference" =>     new ConferenceLayoutStrategy(),
+                "minimal" =>        new MinimalLayoutStrategy(),
+                "professional" =>   new ProfessionalLayoutStrategy(),
+                "programme" =>      new ProgrammeLayoutStrategy(),
+                
+                _ => null
+            };
+
+            return generator.Generate(eventItem, strat);
         }
     }
 }

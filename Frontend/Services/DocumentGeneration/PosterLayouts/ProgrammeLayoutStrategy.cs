@@ -111,7 +111,7 @@ namespace Frontend.Services.DocumentGeneration.PosterLayouts
 
             static IContainer CellStyle(IContainer container) => container
                 .BorderBottom(1)
-                .BorderColor(Colors.Grey.Lighten2)
+                .BorderColor("#fafafa")
                 .PaddingVertical(5);
         }
     }

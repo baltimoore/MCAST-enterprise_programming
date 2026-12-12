@@ -17,19 +17,20 @@ namespace Frontend.Services.DocumentGeneration.PosterLayouts
                     page.Margin(50);
 
                     page.DefaultTextStyle(style => style
-                        .FontFamily("Bahnschrift Bold")
+                        .FontFamily("Open Sans")
                         .FontColor("#1495f5")
                     );
 
                     // background should prob be image; we only have URL path
                     // i can't be arsed to make a url AND image validator
                     // as such, everyone gets the same color
-                    page.Content().Background("#fffe4b");
+                    page.PageColor("#fffe4b");
 
                     page.Content().
                         AlignCenter().AlignMiddle()
                             .Text(_event.Title)
-                                .FontSize(52);
+                                .FontSize(52)
+                                .ExtraBold();
                 }))
                 .GeneratePdf();
         }

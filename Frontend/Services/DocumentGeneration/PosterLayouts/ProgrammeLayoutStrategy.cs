@@ -17,11 +17,11 @@ namespace Frontend.Services.DocumentGeneration.PosterLayouts
                     page.Margin(50);
 
                     page.DefaultTextStyle(style => style
-                        .FontFamily("Times New Roman")
+                        .FontFamily("DejaVu Serif")
                         .FontColor("#000000")
                     );
 
-                    page.Content().Background("#FFFFFF");
+                    page.PageColor("#FFFFFF");
 
                     page.Header().Row(row => {
                         row.AutoItem().AlignCenter()

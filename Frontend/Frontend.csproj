@@ -32,6 +32,7 @@
 
   <ItemGroup>
     <Folder Include="Services\DocumentStorage\" />
+    <Folder Include="wwwroot\documents\" />
   </ItemGroup>
 
 </Project>

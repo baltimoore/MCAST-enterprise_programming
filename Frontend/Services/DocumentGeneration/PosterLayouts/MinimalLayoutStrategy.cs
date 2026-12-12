@@ -17,14 +17,14 @@ namespace Frontend.Services.DocumentGeneration.PosterLayouts
                     page.Margin(50);
 
                     page.DefaultTextStyle(style => style
-                        .FontFamily("Times New Roman")
+                        .FontFamily("DejaVu Serif")
                         .FontColor("#000000")
                     );
 
                     // background should prob be image; we only have URL path
                     // i can't be arsed to make a url AND image validator
                     // as such, everyone gets the same color
-                    page.Content().Background("#FFFFFF");
+                    page.PageColor("#FFFFFF");
 
                     page.Content().Column(column => {
                         column.Item().PaddingTop(42).AlignLeft()

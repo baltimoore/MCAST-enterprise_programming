@@ -494,3 +494,6 @@ $RECYCLE.BIN/
 
 # ignore frontend's packages, because we have LibMan manage them
 Frontend/wwwroot/lib
+
+# ignore fonts, ebcause you should pick your own, you lazy bum
+Frontend/wwwroot/fonts/*.ttf

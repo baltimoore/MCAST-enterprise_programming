@@ -3,6 +3,10 @@ using DataAccess.Repositories;
 using Frontend.Services.DocumentGeneration;
 using Frontend.Services.DocumentStorage;
 using Microsoft.EntityFrameworkCore;
+using QuestPDF.Drawing;
+
+// link the fonts used for QuestPDF bs
+FontManager.RegisterFontsFromDirectory("wwwroot/fonts");
 
 var builder = WebApplication.CreateBuilder(args);
 

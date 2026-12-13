@@ -31,6 +31,7 @@ html {
 .event-banner-horizontal {
     display:block;
     height:360px;
+    width:100%
 }
 
 .input-validation-error {

@@ -34,6 +34,13 @@ html {
     width:100%
 }
 
+.event-card p.card-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
 .input-validation-error {
     border-color: var(--bs-danger);
     box-shadow: 0 0 0 0.2rem rgba(var(--bs-danger-rgb), 0.15);

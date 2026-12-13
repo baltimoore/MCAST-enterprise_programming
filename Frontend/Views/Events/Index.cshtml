@@ -32,15 +32,15 @@
         @foreach (var eventItem in Model)
         {
             <div class="col">
-                <article class="card flex-row h-100">
+                <article class="event-card card flex-row h-100">
                     <img src="@eventItem.ImagePath"
                          alt="Image for @eventItem.Title"
                          class="d-block event-banner-vertical" />
 
                     <div class="card-body d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                        <div class="mb-2">
+                            <span class="float-end badge text-bg-secondary">@eventItem.Category</span>
                             <h2 class="card-title h5 mb-0">@eventItem.Title</h2>
-                            <span class="badge text-bg-secondary">@eventItem.Category</span>
                         </div>
 
                         <p class="card-text text-muted">

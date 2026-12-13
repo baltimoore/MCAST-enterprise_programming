@@ -492,6 +492,9 @@ $RECYCLE.BIN/
 ### CUSTOM .GITIGNORE RULES BEGIN
 ###
 
+# ignore deployment settings and stop them from being overwritten
+Frontend/appsettings.json
+
 # ignore frontend's packages, because we have LibMan manage them
 Frontend/wwwroot/lib
 

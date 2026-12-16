@@ -20,16 +20,29 @@ namespace DataAccess.Repositories
             return newEvent.Id;
         }
 
-        public IQueryable<Event> QueryEvents()
+        private IQueryable<Event> QueryEvents()
         {
-            return this._context.Events;
+            return this._context.Events.OrderBy(e => e.Date);
         }
 
-        public IQueryable<Event> QueryEvents(string searchString)
-        {
-            return this.QueryEvents().Where(e =>
-                e.Title.Contains(searchString, StringComparison.CurrentCultureIgnoreCase)
-            );
+        public IQueryable<Event> QueryEvents(
+            string? searchString = null,
+            DateTime? from = null,
+            DateTime? to = null
+        ) {
+            IQueryable<Event> eventQuery = this.QueryEvents();
+
+            if (from is not null)
+                eventQuery = eventQuery.Where(e => e.Date >= from);
+            if (to is not null)
+                eventQuery = eventQuery.Where(e => e.Date < to);
+            if (!string.IsNullOrWhiteSpace(searchString))
+                eventQuery = eventQuery.Where(e =>
+                    e.Title.Contains(searchString) ||
+                    e.Description.Contains(searchString)
+                );
+
+            return eventQuery;
         }
 
         public Event? GetEventById(int eventId)

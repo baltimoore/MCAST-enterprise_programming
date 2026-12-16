@@ -2,6 +2,7 @@
 using DataAccess.Repositories;
 using Frontend.FormModels.Events;
 using Frontend.Services.DocumentGeneration;
+using Frontend.ViewModels.Events;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Frontend.Controllers
@@ -17,15 +18,23 @@ namespace Frontend.Controllers
 
         // GET: /Events
         // GET: /Events?searchString=conference
-        public IActionResult Index(string? searchString)
-        {
-            var events = string.IsNullOrWhiteSpace(searchString)
-                ? _eventRepository.QueryEvents()
-                : _eventRepository.QueryEvents(searchString);
+        public IActionResult Index(
+            string? searchString,
+            DateTime? from = null,
+            DateTime? to = null
+        ) {
+            var model = new IndexViewModel(searchString:searchString);
+            var cutoff = DateTime.Now;
+            model.ExpiredEvents = _eventRepository.QueryEvents(
+                searchString: searchString,
+                to: cutoff
+            ).ToList();
+            model.UpcomingEvents = _eventRepository.QueryEvents(
+                searchString: searchString,
+                from: cutoff
+            ).ToList();
 
-            ViewData["SearchString"] = searchString;
-
-            return View(events.ToList());
+            return View(model);
         }
 
 

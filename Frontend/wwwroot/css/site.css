@@ -51,3 +51,19 @@ textarea {
 }
 
 .alert>ul {margin:0}
+
+[data-bs-toggle="collapse"]::after {
+    content: "";
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-left: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+    vertical-align: 0.2rem;
+}
+[data-bs-toggle="collapse"][aria-expanded="true"]::after {
+    transform: rotate(225deg);
+}

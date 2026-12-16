@@ -10,8 +10,12 @@ namespace DataAccess.Repositories
 
         public int AddEvent(Event newEvent);
 
-        public IQueryable<Event> QueryEvents(); // queries ALL events
-        public IQueryable<Event> QueryEvents(string searchString);
+        public IQueryable<Event> QueryEvents(
+            string? searchString = null,
+            DateTime? from = null,
+            DateTime? to = null
+        );
+
         public Event? GetEventById(int eventId);
 
         public Event? UpdateEvent(int eventId, Event updatedEvent);
